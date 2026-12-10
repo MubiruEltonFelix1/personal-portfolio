@@ -9,17 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const CONTACT_WHATSAPP = '256780204995';
-const CONTACT_EMAIL = 'mubirufelixelton@gmail.com';
+const CONTACT_EMAIL = 'mubirueltonfelix@gmail.com';
 
 function setupActiveNav() {
     const path = window.location.pathname.toLowerCase();
     let key = 'home';
 
-    if (path.includes('/tools/')) key = 'tools';
-    else if (path.includes('/blog/')) key = 'blog';
-    else if (path.includes('/about/')) key = 'about';
+    if (path.includes('/blog/')) key = 'blog';
     else if (path.includes('/projects/')) key = 'projects';
-    else if (path.includes('/gallery/')) key = 'gallery';
+    else if (path.includes('/gallery/')) key = 'events';
     else if (path.includes('/contact/')) key = 'contact';
 
     document.querySelectorAll('.nav-link').forEach(link => {
@@ -188,15 +186,30 @@ function setupGalleryModal() {
     });
 }
 
-function openWhatsAppOrFallbackToEmail({ name = '', email = '', message = '', subject = 'Portfolio Message' }) {
-    const composedMessage = [
-            name ? `Name: ${name}` : '',
-            email ? `Email: ${email}` : '',
-            '',
-            message || 'Hello Mubiru, I would like to connect.'
-        ]
-        .filter(Boolean)
-        .join('\n');
+function openWhatsAppOrFallbackToEmail({
+    name = '',
+    email = '',
+    organization = '',
+    inquiryType = '',
+    message = '',
+    subject = 'Portfolio Message',
+    channel = 'whatsapp'
+}) {
+    const headerLines = [
+        name ? `Name: ${name}` : '',
+        email ? `Email: ${email}` : '',
+        organization ? `Organization: ${organization}` : '',
+        inquiryType ? `Inquiry Type: ${inquiryType}` : ''
+    ].filter(Boolean);
+    const bodyText = message || 'Hello Mubiru, I would like to connect.';
+    const composedMessage = headerLines.length ? `${headerLines.join('\n')}\n\n${bodyText}` : bodyText;
+
+    if (channel === 'email') {
+        const mailSubject = encodeURIComponent(subject);
+        const mailBody = encodeURIComponent(composedMessage);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+        return;
+    }
 
     const whatsappUrl = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(composedMessage)}`;
     const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -227,17 +240,25 @@ function setupContactForm() {
 
     form.addEventListener('submit', event => {
         event.preventDefault();
-        const name = form.querySelector('[name="name"]').value.trim();
-        const email = form.querySelector('[name="email"]').value.trim();
-        const message = form.querySelector('[name="message"]').value.trim();
+        const name = form.querySelector('[name="name"]')?.value.trim() || '';
+        const email = form.querySelector('[name="email"]')?.value.trim() || '';
+        const organization = form.querySelector('[name="organization"]')?.value.trim() || '';
+        const inquiryType = form.querySelector('[name="inquiryType"]')?.value.trim() || '';
+        const customSubject = form.querySelector('[name="subject"]')?.value.trim() || '';
+        const message = form.querySelector('[name="message"]')?.value.trim() || '';
+        const channelInput = form.querySelector('[name="channel"]:checked') || form.querySelector('[name="channel"]');
+        const channel = channelInput ? channelInput.value : 'whatsapp';
 
         if (!name || !email || !message) return;
 
         openWhatsAppOrFallbackToEmail({
             name,
             email,
+            organization,
+            inquiryType,
             message,
-            subject: `Portfolio inquiry from ${name}`
+            subject: customSubject || (inquiryType ? `[${inquiryType}] Inquiry from ${name}` : `Portfolio inquiry from ${name}`),
+            channel
         });
     });
 }
