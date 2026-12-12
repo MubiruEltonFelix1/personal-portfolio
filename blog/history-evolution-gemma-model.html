@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
-    <title>The History & Evolution of Google's Gemma Model: From Research to Open Access | Elton Blog</title>
-    <meta name="description" content="The complete story of Google's Gemma models — from Gemini's secret knowledge distillation to the public release that changed open-source AI forever.">
-    <meta property="og:title" content="The History & Evolution of Google's Gemma Model">
-    <meta property="og:description" content="From Gemini's research to Gemma 2, CodeGemma, PaliGemma, and RecurrentGemma — the full story of Google's open-weight revolution.">
+    <title>The History &amp; Evolution of Google's Gemma Model | Elton Blog</title>
+    <meta name="description" content="A personal, intuition-first story of Google's Gemma model family: from Hack 4 Bodas and knowledge distillation to Gemma 2, CodeGemma, PaliGemma, RecurrentGemma, and running models on phones in Africa.">
+    <meta property="og:title" content="The History &amp; Evolution of Google's Gemma Model">
+    <meta property="og:description" content="How Google's open-weight Gemma models evolved, why knowledge distillation and sliding window attention work intuitively, and what they mean for builders in Uganda and on Android.">
     <meta property="og:image" content="../assets/images/logo.png">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -20,40 +20,69 @@
     <link rel="stylesheet" href="blog.css">
     <style>
         .article-page { padding: 34px 20px 60px; }
-        .article-container { max-width: 760px; margin: 0 auto; }
+        .article-container { max-width: 780px; margin: 0 auto; }
         .article-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
         .article-header .post-category { display: inline-block; margin-bottom: 10px; }
         .article-header h1 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
         .article-header .article-meta { display: flex; gap: 16px; align-items: center; color: var(--text-muted); font-size: 0.82rem; font-family: 'IBM Plex Mono', monospace; flex-wrap: wrap; }
         .article-header .article-meta i { color: var(--accent); margin-right: 4px; font-size: 0.7rem; }
-        .article-content { color: var(--text-muted); line-height: 1.8; font-size: 1rem; }
-        .article-content h2 { color: var(--text); font-size: 1.5rem; font-weight: 700; margin: 36px 0 14px; letter-spacing: -0.01em; }
-        .article-content h3 { color: var(--text); font-size: 1.2rem; font-weight: 600; margin: 28px 0 10px; }
+        .article-content { color: var(--text-muted); line-height: 1.82; font-size: 1rem; }
+        .article-content h2 { color: var(--text); font-size: 1.48rem; font-weight: 700; margin: 38px 0 14px; letter-spacing: -0.01em; }
+        .article-content h3 { color: var(--accent); font-size: 1.14rem; font-weight: 600; margin: 26px 0 10px; }
         .article-content p { margin-bottom: 18px; }
-        .article-content ul, .article-content ol { margin: 12px 0 20px 20px; }
-        .article-content li { margin-bottom: 8px; }
-        .article-content blockquote { border-left: 3px solid var(--accent); margin: 24px 0; padding: 12px 20px; background: rgba(255,215,0,0.04); color: var(--text); font-style: italic; border-radius: 0 8px 8px 0; }
+        .article-content ul, .article-content ol { margin: 12px 0 20px 22px; }
+        .article-content li { margin-bottom: 9px; }
+        .article-content blockquote { border-left: 3px solid var(--accent); margin: 24px 0; padding: 14px 20px; background: rgba(255,215,0,0.04); color: var(--text); font-style: italic; border-radius: 0 8px 8px 0; }
         .article-content code { background: var(--surface-soft); color: var(--accent); padding: 2px 7px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
-        .article-content pre { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 18px; overflow-x: auto; margin: 20px 0; }
-        .article-content pre code { background: none; padding: 0; color: var(--text-muted); }
         .article-content strong { color: var(--text); }
         .article-content .highlight-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 1.8rem 0; }
-        .article-content .highlight-box h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; }
-        .article-content .highlight-box p { font-size: 0.92rem; margin-bottom: 0; }
+        .article-content .highlight-box h4 { color: var(--accent); margin-bottom: 8px; font-size: 0.96rem; }
+        .article-content .highlight-box p { font-size: 0.93rem; margin-bottom: 0; }
+        .article-content .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border: 1px solid rgba(255,215,0,0.25); border-radius: 8px; transition: all 0.25s; margin: 4px 0; }
+        .article-content .project-link:hover { background: rgba(255,215,0,0.06); border-color: var(--accent); gap: 10px; }
+        .intuition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 20px 0 24px;
+        }
+        .intuition-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .intuition-card .ic-kicker {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+        .intuition-card h4 {
+            color: var(--text);
+            font-size: 0.96rem;
+            margin: 0 0 6px;
+        }
+        .intuition-card p {
+            font-size: 0.85rem;
+            line-height: 1.58;
+            margin: 0;
+        }
         .article-illustration { margin: 28px 0; background: var(--surface-soft,#161616); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-        .article-illustration img { width: 100%; display: block; }
+        .article-illustration img, .article-illustration svg { width: 100%; display: block; }
         .article-illustration figcaption { padding: 10px 16px; color: var(--text-muted); font-size: 0.78rem; text-align: center; border-top: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; }
         .article-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 36px; padding: 10px 20px; border: 1px solid var(--border); border-radius: var(--radius); transition: all 0.25s; }
         .article-back:hover { border-color: var(--accent); background: rgba(255,215,0,0.04); }
-        .pull-quote { font-size: 1.2rem; color: var(--accent); font-weight: 500; line-height: 1.6; margin: 2rem 0; padding: 0 1rem; border-left: 3px solid var(--accent); padding-left: 1.2rem; }
-
-        .timeline { display: flex; flex-direction: column; gap: 14px; margin: 1.5rem 0; }
+        .pull-quote { font-size: 1.18rem; color: var(--accent); font-weight: 500; line-height: 1.6; margin: 2rem 0; padding: 4px 1rem; border-left: 3px solid var(--accent); padding-left: 1.2rem; }
+        .timeline { display: flex; flex-direction: column; gap: 14px; margin: 1.5rem 0 2rem; }
         .timeline-item { display: flex; gap: 14px; align-items: flex-start; }
         .timeline-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; position: relative; }
         .timeline-dot::after { content: ''; position: absolute; top: 14px; left: 6px; width: 2px; height: calc(100% + 14px); background: var(--border); }
         .timeline-item:last-child .timeline-dot::after { display: none; }
         .timeline-body { flex: 1; }
-        .timeline-body .tl-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); font-weight: 600; }
+        .timeline-body .tl-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); font-weight: 600; }
         .timeline-body h4 { font-size: 1rem; color: var(--text); margin: 2px 0 4px; }
         .timeline-body p { font-size: 0.9rem; margin-bottom: 0; }
     </style>
@@ -64,121 +93,150 @@
 <main class="article-page">
 <div class="container article-container">
     <header class="article-header reveal">
-        <span class="post-category">// AI Models & Research</span>
+        <span class="post-category">// AI Models &amp; Intuition</span>
         <h1>The History &amp; Evolution of Google's <span class="accent">Gemma</span> Model</h1>
         <div class="article-meta">
-            <span><i class="fas fa-clock"></i> 8 min read</span>
-            <span><i class="fas fa-tag"></i> Gemma, Google AI, Open-Source, LLMs, Evolution</span>
+            <span><i class="fas fa-clock"></i> 9 min read</span>
+            <span><i class="fas fa-tag"></i> Gemma, Knowledge Distillation, Edge AI, Uganda</span>
         </div>
     </header>
 
     <div class="article-content reveal delay-1">
 
-        <p>On February 21, 2024, Google did something it had never done before. It released the weights of a production-grade large language model to the public — for free, under a permissive license, with no paywall, no API key required, and no strings attached.</p>
+        <p>The first time I heard about Google's <strong>Gemma</strong>, I almost dismissed it as just another smaller model in a crowded AI news cycle. Then I walked into the <strong>Build with Gemma Uganda: Hack 4 Bodas</strong> hackathon at Makerere Innovation and Incubation Center with zero hands-on Gemma experience, and by the end of a single afternoon I was running and building with it on ordinary hardware.</p>
 
-        <p>The model was called <strong>Gemma</strong>, and it was a direct product of the same research and infrastructure that powers Google's most advanced AI system — <strong>Gemini</strong>. But Gemma was different. Gemma was small enough to run on a laptop, open enough to inspect, and capable enough to change how the world thought about accessible AI.</p>
+        <p>Months later, that same model family carried me onto my very first conference stage at <strong>DevFest Mbarara 2026</strong>, where I gave a talk on running local Gemini Nano and Gemma models directly on Android phones with LiteRT.</p>
 
-        <p>This is the story of that model. Where it came from, how it evolved across multiple releases, and what it means for developers, researchers, and the future of open AI.</p>
+        <p>To understand why Gemma mattered so much to me, and why it keeps punching far above its weight class, we need to look past benchmark tables and build real intuition for what changed under the hood.</p>
 
-        <div class="pull-quote">"Gemma proved that open-weight models could compete with closed systems — not by being bigger, but by being better built."</div>
+        <div class="pull-quote">"Gemma proved that small open models do not win by being shrunk-down compromises. They win when smarter training and cleaner architecture replace brute-force size."</div>
 
-        <h2>Before Gemma: Google's Closed Era</h2>
+        <h2>Before Gemma: Why Closed APIs Felt Like a Wall</h2>
 
-        <p>To understand why Gemma mattered, you have to understand what came before it. For years, Google's most capable language models lived behind APIs. PaLM, PaLM 2, and eventually Gemini were all locked behind usage quotas, pricing tiers, and restricted access. Researchers without institutional backing couldn't fine-tune them. Developers in emerging markets couldn't afford them. The models themselves were black boxes — you sent text in, got text out, and had no way to understand what happened in between.</p>
+        <p>For years, Google's strongest language models lived behind locked API doors. PaLM, PaLM 2, and the early Gemini releases required API keys, billing cards, usage quotas, and a fast internet connection on every prompt. If you were a student in Mbarara or Kampala experimenting on a tight budget, you could call an endpoint, wait for a response, and hope your credits did not run out mid-hackathon.</p>
 
-        <p>Meanwhile, the open-source AI community was moving fast. Meta released Llama in February 2023 — not fully open, but with weights available to researchers. Mistral followed with Mistral 7B, proving that smaller models could punch far above their weight class. The message was clear: the future of AI would not be built entirely behind closed doors.</p>
+        <p>Meanwhile, the open-weight movement was accelerating. Meta released Llama in early 2023, and Mistral followed with Mistral 7B, proving that compact models could feel surprisingly sharp. On February 21, 2024, Google stepped into that movement with <strong>Gemma 1.0</strong>: open weights derived from the same research lineage as Gemini, released in <strong>2B</strong> and <strong>7B</strong> parameter sizes under a commercial-friendly license.</p>
 
-        <p>Google needed to respond. But more than that, Google needed to show that it could <em>lead</em> in the open-weight space — not just follow.</p>
+        <h2>Step 1: Why Can a 2B Model Sound So Smart? (Knowledge Distillation)</h2>
 
-        <h2>February 2024: The Birth of Gemma</h2>
+        <p>If you only train a small neural network on raw text from scratch, it has to learn every grammar rule, fact, and nuance by staring at one "correct" next word at a time. Imagine a student trying to master software engineering solely by checking a multiple-choice answer key: "Answer is B."</p>
 
-        <p>Gemma 1.0 arrived in two sizes: <strong>2B</strong> and <strong>7B</strong> parameters. Both were built from the same research and technology that produced Gemini, Google's most capable AI model. The 7B version was roughly comparable to Mistral 7B and Meta's Llama 2 7B in benchmark performance, while the 2B version offered a remarkably capable model that could run on a smartphone or a Raspberry Pi with sufficient memory.</p>
+        <p>Now imagine instead that a senior engineer sits beside that student and says: <em>"Answer B is best here, C is a reasonable second choice, and A would cause a memory leak."</em></p>
 
-        <p>What made Gemma immediately interesting was not just the performance — it was the <em>quality</em>. Google had distilled knowledge from Gemini into Gemma using a process that involved supervised fine-tuning, reinforcement learning from human feedback (RLHF), and careful alignment. The result was a model that felt significantly more polished than its parameter count suggested.</p>
-
-        <p>Gemma 1.0 came with a commercial-friendly license, pre-trained and instruction-tuned variants, support for JAX, PyTorch, and Keras 3.0, and native integration with Google Colab's free tier. For the first time, anyone with a laptop and an internet connection could run a model that shared DNA with Gemini.</p>
-
-        <div class="highlight-box">
-            <h4><i class="fas fa-star" style="color:var(--accent);margin-right:6px;"></i> Gemma 1.0 at a Glance</h4>
-            <p><strong>Release:</strong> February 21, 2024 &middot; <strong>Sizes:</strong> 2B, 7B &middot; <strong>Context:</strong> 8K tokens &middot; <strong>Frameworks:</strong> JAX, PyTorch, Keras 3.0 &middot; <strong>License:</strong> Commercial-friendly, permissive</p>
-        </div>
-
-        <h2>April 2024: CodeGemma & PaliGemma</h2>
-
-        <p>Two months later, Google expanded the Gemma family in two distinct directions.</p>
-
-        <p><strong>CodeGemma</strong> was a specialized variant fine-tuned for code generation and completion. It came in 2B and 7B sizes, with the 7B version achieving competitive results against specialized code models like CodeLlama. CodeGemma 2B was particularly noteworthy — it could run comfortably on a consumer laptop and deliver meaningful code completions in real time.</p>
-
-        <p><strong>PaliGemma</strong> was something else entirely — a vision-language model built by combining a pretrained SigLIP vision encoder with the Gemma language model. This was Google's answer to models like LLaVA and BLIP, enabling visual question answering, image captioning, object detection, and segmentation. PaliGemma proved that Gemma was not just a language model — it was a <em>platform</em> capable of multimodal reasoning.</p>
-
-        <p>With these releases, Google made a strategic bet: that a single model family could span text generation, code generation, and visual understanding. And developers responded. Within months, Gemma had been downloaded hundreds of thousands of times across Hugging Face and Google's own distribution channels.</p>
-
-        <h2>June 2024: Gemma 2</h2>
-
-        <p>Gemma 2 was the breakthrough. Released in June 2024, it wasn't just an incremental update — it was a completely new architecture that redefined what "small model" performance looked like.</p>
-
-        <p>The headline advancement was Gemma 2 27B, a model that outperformed Llama 3 70B on several key benchmarks despite having less than half the parameters. This was achieved through architectural innovations including <strong>interleaved sliding window attention</strong> (which alternates between local and global attention patterns for more efficient processing), <strong>logit soft-capping</strong> (which stabilizes training by limiting logit values), and improved knowledge distillation from Gemini.</p>
-
-        <p>The 9B version matched Mistral 7B and Llama 3 8B across the board, while the 2.6B version offered incredible performance for its size — outperforming all competing sub-3B models by significant margins. Gemma 2 also doubled the context window to <strong>8K tokens</strong> (with research exploring extended versions) and introduced grouped-query attention for more efficient inference.</p>
-
-        <p>At this point, Gemma was no longer Google's "open-source experiment." It was a serious contender in the foundation model space, and the community was paying attention.</p>
-
-        <div class="highlight-box">
-            <h4><i class="fas fa-chart-line" style="color:var(--accent);margin-right:6px;"></i> The Gemma 2 Leap</h4>
-            <p>Gemma 2 27B outperformed Llama 3 70B on MMLU, HellaSwag, and ARC-Challenge despite having 43 billion fewer parameters. This was not an incremental improvement — it was an architecture-level breakthrough.</p>
-        </div>
-
-        <h2>RecurrentGemma: A Different Path</h2>
-
-        <p>In April 2024, alongside CodeGemma and PaliGemma, Google also released <strong>RecurrentGemma</strong> — an experimental variant that replaced the traditional transformer attention mechanism with <strong>Griffin recurrent blocks</strong>. This was a fundamentally different approach to sequence modeling.</p>
-
-        <p>Where standard transformers process every token against every other token (quadratic in sequence length), RecurrentGemma used a gated linear recurrent mechanism that was linear in sequence length. The result was dramatically faster inference on long sequences, particularly on CPU and edge devices where attention-based models struggle.</p>
-
-        <p>RecurrentGemma was smaller than the main Gemma variants (2B and 7B) but offered a unique tradeoff: slightly lower peak accuracy in exchange for significantly faster generation, especially at longer context lengths. It was a glimpse of a future where transformer architectures might not be the only answer — particularly for on-device and real-time applications.</p>
-
-        <h2>What Made Gemma Different</h2>
-
-        <p>Looking across the entire Gemma family — from the original 2B to the 27B, from CodeGemma to PaliGemma to RecurrentGemma — several design principles emerge that distinguish Gemma from other open-weight families:</p>
-
-        <ul>
-            <li><strong>Knowledge distillation from Gemini.</strong> Every Gemma model was trained using knowledge transferred from the larger Gemini models. This gave Gemma a quality advantage that pure reinforcement learning or self-supervised approaches couldn't match.</li>
-            <li><strong>Architectural rigor.</strong> Google's deep investment in transformer research meant Gemma incorporated the latest innovations — grouped-query attention, sliding window attention, logit soft-capping, and carefully tuned training regimes.</li>
-            <li><strong>Safety from the ground up.</strong> Gemma included automated safety filtering in its training pipeline, manual red-teaming, and a comprehensive responsibility framework. For an open-weight model, Gemma was remarkably well-aligned out of the box.</li>
-            <li><strong>Multi-framework support.</strong> Gemma worked natively with JAX, PyTorch, Keras, and later with Transformers, vLLM, and Ollama. This made it one of the most accessible model families to integrate and deploy.</li>
-            <li><strong>Ecosystem depth.</strong> From fine-tuning scripts and quantization recipes to Colab tutorials and Kaggle competitions, Google invested heavily in making Gemma usable — not just available.</li>
-        </ul>
-
-        <div class="pull-quote">"Gemma's greatest contribution wasn't a single benchmark score. It was proving that open-weight AI and responsible AI could be the same thing."</div>
-
-        <h2>Why Gemma Matters for Africa</h2>
-
-        <p>For developers and researchers in Uganda and across Africa, Gemma's impact is hard to overstate. Before Gemma, running a state-of-the-art language model required expensive cloud credits, high-end GPUs, and reliable high-speed internet — three things that are often out of reach for individual developers and small teams in the region.</p>
-
-        <p>Gemma 2B and Gemma 2 2.6B changed that. These models can run on a modern laptop, on a smartphone with sufficient memory, or on free-tier cloud instances. Instruction-tuned variants work out of the box, and the commercial-friendly license means that startups and builders can deploy Gemma-powered applications without worrying about per-token API costs or restrictive terms.</p>
-
-        <p>When I attended <strong>Build with Gemma Uganda: Hack 4 Bodas</strong> at Makerere Innovation and Incubation Center, I saw this potential firsthand. Teams of university students who had never used Gemma before were building safety applications, trip verification systems, and mobility solutions using the model — all within a single afternoon. That kind of acceleration isn't possible when the model requires an API key and a credit card. It's only possible when the model is open, accessible, and lightweight enough to run on whatever hardware is available.</p>
-
-        <p>That is Gemma's real legacy. Not the benchmark scores, not the parameter counts, not the comparisons to Llama or Mistral. The legacy is the thousands of builders around the world — including right here in Kampala — who can now build with a model that shares DNA with Gemini, without needing Google's permission or infrastructure.</p>
-
-        <h2>The Road Ahead</h2>
-
-        <p>The Gemma family continues to evolve. Speculation points toward even larger variants, more specialized fine-tunes, deeper multimodal integration, and further optimization for on-device deployment. Google has signaled that Gemma is not a one-off release but an ongoing commitment to the open-weight ecosystem.</p>
-
-        <p>More importantly, Gemma has changed Google's relationship with the open-source community. The company that once kept its best models behind closed doors is now one of the most active contributors to the open-weight AI movement. That shift — from closed to open, from proprietary to accessible — may be the most significant development in the entire story.</p>
-
-        <p>Because in the end, the future of AI won't be built by a single company. It will be built by thousands of developers, researchers, students, and builders — in Kampala, in Nairobi, in Lagos, in Bangalore, in São Paulo — each running models that are powerful enough to matter and accessible enough to use.</p>
-
-        <p>Gemma is proof that future is already here.</p>
+        <p>That is the core intuition behind <strong>knowledge distillation</strong>, one of the secrets behind Gemma's quality. Instead of learning only from hard right-or-wrong labels, the smaller Gemma student model learns from the rich probability distribution produced by a much larger Gemini teacher model. Those "runner-up probabilities" carry massive intuition about context, tone, and reasoning, letting a 2B or 9B model inherit habits that normally take far more parameters to discover alone.</p>
 
         <figure class="article-illustration">
-            <figcaption>Build with Gemma Uganda: Hack 4 Bodas at Makerere Innovation and Incubation Center — where I first built with Gemma.</figcaption>
-            <img src="../gemma_thumbnail.webp" alt="Google's Gemma model - history and evolution" loading="lazy" style="width:100%;display:block;object-fit:cover;max-height:380px;">
+            <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg">
+                <rect width="720" height="205" fill="#0f0f0f" rx="10"/>
+                <text x="360" y="26" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">INTUITION: KNOWLEDGE DISTILLATION (TEACHER TO STUDENT)</text>
+
+                <rect x="65" y="65" width="190" height="85" rx="10" fill="#181818" stroke="#ffd700" stroke-width="1.5"/>
+                <text x="160" y="96" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="bold">Large Teacher Model</text>
+                <text x="160" y="116" text-anchor="middle" fill="#c9c9c9" font-family="IBM Plex Mono,monospace" font-size="10">Rich reasoning &amp; soft probabilities</text>
+                <text x="160" y="134" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="9">(Hard to run on a phone)</text>
+
+                <line x1="265" y1="107" x2="445" y2="107" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,4"/>
+                <text x="355" y="94" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="10">Distills nuance &amp; habits</text>
+
+                <rect x="460" y="65" width="195" height="85" rx="10" fill="#181818" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="557" y="96" text-anchor="middle" fill="#22c55e" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="bold">Compact Gemma Student</text>
+                <text x="557" y="116" text-anchor="middle" fill="#c9c9c9" font-family="IBM Plex Mono,monospace" font-size="10">2B / 9B / Edge-ready weights</text>
+                <text x="557" y="134" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="9">(Runs on laptops &amp; Android)</text>
+            </svg>
+            <figcaption>Instead of memorizing raw tokens alone, a small Gemma model learns from the rich probability landscape of a giant teacher.</figcaption>
         </figure>
 
-        <div style="margin-top:2rem;">
-            <a href="history-evolution-gemma-model.html" class="article-back" style="margin-right:12px;"><i class="fas fa-link"></i> Link Copied?</a>
-            <a href="../events/Hack4Bodas/" class="article-back" style="margin-right:12px;"><i class="fas fa-calendar"></i> Hack 4 Bodas Event</a>
-            <a href="../gallery/hack4bodas/" class="article-back"><i class="fas fa-image"></i> Full Event Gallery</a>
+        <h2>Step 2: How the Gemma Family Evolved</h2>
+
+        <p>Google did not stop at one release. Across 2024 and beyond, Gemma grew from a pair of general text models into an entire ecosystem tailored for code, vision, edge speed, and mobile silicon:</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-body">
+                    <div class="tl-date">February 2024</div>
+                    <h4>Gemma 1.0 (2B &amp; 7B)</h4>
+                    <p>Google's first open-weight milestone from Gemini research, supporting JAX, PyTorch, and Keras 3.0 with an 8K context window and permissive licensing.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-body">
+                    <div class="tl-date">April 2024</div>
+                    <h4>CodeGemma, PaliGemma &amp; RecurrentGemma</h4>
+                    <p>Gemma branched into specialized abilities: code completion (CodeGemma), image plus text understanding with a SigLIP vision encoder (PaliGemma), and linear-time sequence modeling (RecurrentGemma).</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-body">
+                    <div class="tl-date">June 2024</div>
+                    <h4>Gemma 2 (2.6B, 9B &amp; 27B)</h4>
+                    <p>An architectural leap where Gemma 2 27B outperformed models more than twice its size (like Llama 3 70B on several benchmarks), while 2.6B set a new bar for lightweight local inference.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-body">
+                    <div class="tl-date">2025 to 2026</div>
+                    <h4>On-Device &amp; Multimodal Edge Era</h4>
+                    <p>Quantized Gemma checkpoints paired with LiteRT and MediaPipe brought sub-2GB local LLM inference directly onto Android handsets, powering offline-first developer builds.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Step 3: The Intuition Behind Gemma 2's Architecture</h2>
+
+        <p>When I first read the Gemma 2 technical notes, terms like <em>interleaved sliding window attention</em> and <em>logit soft-capping</em> sounded intimidating. Once I broke them down into everyday pictures, each design choice made complete sense:</p>
+
+        <div class="intuition-grid">
+            <div class="intuition-card">
+                <div class="ic-kicker">Attention Trick</div>
+                <h4>Interleaved Sliding Window</h4>
+                <p>Imagine reading a novel. You do not re-read page 1 every time you read a new sentence. You focus closely on the current page (local window) and glance back at the chapter summary every other layer (global attention). That saves massive compute and memory.</p>
+            </div>
+            <div class="intuition-card">
+                <div class="ic-kicker">Memory Saver</div>
+                <h4>Grouped-Query Attention</h4>
+                <p>Instead of making every attention head store its own separate key and value notes in RAM, groups of heads share a common notebook. On phones with limited memory, cutting KV-cache bloat is the difference between smooth streaming and crashing.</p>
+            </div>
+            <div class="intuition-card">
+                <div class="ic-kicker">Training Stability</div>
+                <h4>Logit Soft-Capping</h4>
+                <p>During training, raw confidence scores (logits) can shoot too high and make gradients explode. Soft-capping gently rounds off extreme scores with a smooth curve so the optimization steps stay calm and steady.</p>
+            </div>
+        </div>
+
+        <h3>What About RecurrentGemma?</h3>
+
+        <p>Standard transformers compare every token against every previous token, which gets quadratically slower as a conversation grows longer. <strong>RecurrentGemma</strong> experimented with Griffin gated recurrent blocks that update a running hidden summary step by step. Think of it like carrying a concise notepad as you walk through a long book instead of carrying every single previous page in your hands. For CPU and edge hardware, that linear speed trade-off pointed straight toward faster local assistants.</p>
+
+        <h2>Step 4: Why Gemma Matters in Uganda and on Android</h2>
+
+        <p>Here in Uganda, open-weight compact models solve real infrastructure problems. Reliable high-speed fiber and cloud GPU credits are not guaranteed for every student or startup, yet almost everyone carries an Android phone in their pocket.</p>
+
+        <p>At <strong>Hack 4 Bodas</strong>, university teams went from zero Gemma knowledge to prototyping safer boda boda mobility tools in one afternoon because the weights were open and lightweight. And when I took the stage at <strong>DevFest Mbarara 2026</strong>, the exact same question came up from local developers: <em>"How do we actually fit a model like Gemma onto mid-range Android phones?"</em></p>
+
+        <div class="highlight-box">
+            <h4><i class="fas fa-mobile-screen-button" style="color:var(--accent);margin-right:6px;"></i> Connected Deep-Dive: DevFest Mbarara 2026</h4>
+            <p>Want to see how Gemma connects to Android AICore, Gemini Nano, and INT4 quantization with LiteRT? Read the full technical breakdown from my DevFest talk, and keep an eye out for the upcoming <strong>Quantization with LiteRT</strong> blog post.</p>
+            <a href="../gallery/devfest-mbarara-2026/index.html" class="project-link" style="margin-top:12px;">
+                Read the DevFest Talk Recap <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <h2>Closing Thought</h2>
+
+        <p>Gemma's real breakthrough was never just a leaderboard score. It was putting Gemini-grade research into weights small enough for a student laptop in Mbarara or an Android phone in Kampala. The future of AI is not going to be built inside one closed data center. It is going to be built locally, one experiment at a time, by developers who finally have the keys to inspect, quantize, and ship the models themselves.</p>
+
+        <figure class="article-illustration">
+            <img src="../gemma_thumbnail.webp" alt="Google's Gemma model - history and evolution" loading="lazy" style="max-height:380px;object-fit:cover;">
+            <figcaption>From Hack 4 Bodas at Makerere to speaking on Gemma and LiteRT at DevFest Mbarara 2026.</figcaption>
+        </figure>
+
+        <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="../gallery/hack4bodas/index.html" class="project-link"><i class="fas fa-calendar"></i> Hack 4 Bodas Story</a>
+            <a href="../gallery/devfest-mbarara-2026/index.html" class="project-link"><i class="fas fa-microphone-lines"></i> DevFest Talk Recap</a>
         </div>
     </div>
 
