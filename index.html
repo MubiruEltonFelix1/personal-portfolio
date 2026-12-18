@@ -653,7 +653,7 @@
         /* ── Home Article Cards ── */
         .home-article-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.25rem;
         }
         .home-article-card {
@@ -1122,6 +1122,16 @@
                             <p>Guiding student-driven AI study groups, first-principles research, and collaborative ML projects on campus.</p>
                         </div>
                     </article>
+
+                    <article class="lead-card reveal">
+                        <div class="lead-logo"><i class="fab fa-github" style="font-size: 3rem; color: var(--accent);"></i></div>
+                        <div>
+                            <div class="lead-kicker">Campus Expert &middot; Cohort 2027</div>
+                            <h3>GitHub Campus Experts</h3>
+                            <div class="lead-org">GitHub Education</div>
+                            <p>Building technical communities on campus, sharing knowledge, and empowering students through workshops, mentorship, and open-source collaboration.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1149,6 +1159,23 @@
                             <p>From copying tutorials to understanding the math from step one: how a baby learns around fire, weights and biases, squared loss functions, gradient descent, and coding tiny_cnn from scratch.</p>
                             <div>
                                 <a href="blog/my-journey-into-neural-networks.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Read Article</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="home-article-card reveal delay-1">
+                        <div class="home-article-media">
+                            <img loading="lazy" src="bedrock-image/images.png" alt="AWS Bedrock Brain Bolt Arena article thumbnail">
+                        </div>
+                        <div class="home-article-body">
+                            <div class="home-article-meta">
+                                <span class="home-article-badge">AWS &amp; Serverless AI</span>
+                                <span class="home-article-date">2026</span>
+                            </div>
+                            <h3>Building with AWS Bedrock: AI-Powered Quiz Generation</h3>
+                            <p>How AWS Bedrock enabled instant quiz generation for Brain Bolt Arena, why serverless AI matters for student builders, and building intuition for foundation model APIs.</p>
+                            <div>
+                                <a href="blog/building-with-aws-bedrock.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Read Article</a>
                             </div>
                         </div>
                     </article>
