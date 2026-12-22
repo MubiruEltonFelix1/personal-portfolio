@@ -8,8 +8,6 @@
             { href: `${root}gallery/index.html`, label: 'Events', key: 'events' },
             { href: `${root}projects/index.html`, label: 'Projects', key: 'projects' },
             { href: `${root}blog/index.html`, label: 'Blog', key: 'blog' },
-            { href: `${root}tools/index.html`, label: 'Tools', key: 'tools' },
-            { href: `${root}about/index.html`, label: 'About', key: 'about' },
             { href: `${root}contact/index.html`, label: 'Contact', key: 'contact' }
         ];
 
@@ -47,11 +45,11 @@
                     <div class="footer-section footer-nav-sec">
                         <h4 class="footer-heading">Quick Links</h4>
                         <ul class="footer-links">
-                            <li><a href="${root}about/index.html">About</a></li>
-                            <li><a href="${root}tools/index.html">Tools</a></li>
+                            <li><a href="${root}index.html">Home</a></li>
+                            <li><a href="${root}gallery/index.html">Events</a></li>
                             <li><a href="${root}projects/index.html">Projects</a></li>
-                            <li><a href="${root}contact/index.html">Contact</a></li>
                             <li><a href="${root}blog/index.html">Blog</a></li>
+                            <li><a href="${root}contact/index.html">Contact</a></li>
                         </ul>
                     </div>
                     <div class="footer-section footer-social-sec">
