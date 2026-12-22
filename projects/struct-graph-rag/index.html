@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+    <title>StructGraph-RAG | Mubiru Elton Felix</title>
+    <meta name="description" content="StructGraph-RAG — a zero-framework, structure-aware Graph-RAG research project in Python. Preserves document structure during ingestion, combines vector discovery with deterministic graph expansion, and keeps retrieval decisions inspectable.">
+    <meta property="og:title" content="StructGraph-RAG — Structure-Aware Graph Retrieval-Augmented Generation">
+    <meta property="og:description" content="A zero-framework, structure-aware Graph-RAG research project in Python.">
+    <meta property="og:image" content="../../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../tokens.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <style>
+        /* ═══ Project Detail Template (canonical) ═══ */
+        .pd-hero { position: relative; padding: 3.5rem 0 4rem; overflow: hidden; }
+        .pd-hero::before {
+            content: ''; position: absolute;
+            top: -220px; right: -180px;
+            width: 560px; height: 560px;
+            background: radial-gradient(circle, rgba(255,215,0,0.09) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .pd-back {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem; color: var(--text-muted);
+            text-decoration: none; margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+        .pd-back:hover { color: var(--accent); }
+        .pd-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+        .pd-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900; color: var(--text);
+            letter-spacing: -0.02em; line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .pd-title .accent { color: var(--accent); }
+        .pd-pitch {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text); line-height: 1.6;
+            max-width: 58ch; margin-bottom: 1.4rem;
+        }
+        .pd-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.8rem; }
+        .pd-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.78rem; font-weight: 600; color: var(--text);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 20px; padding: 7px 14px;
+        }
+        .pd-badge i { color: var(--accent); font-size: 0.75rem; }
+        .pd-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem; }
+        .pd-shot {
+            max-width: 900px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+        }
+        .pd-shot-bar {
+            display: flex; align-items: center; gap: 6px;
+            padding: 0.55rem 1rem;
+            background: var(--surface-soft);
+            border-bottom: 1px solid var(--border);
+        }
+        .pd-shot-bar span { width: 9px; height: 9px; border-radius: 50%; }
+        .pd-shot-bar span:nth-child(1) { background: #ff5f56; }
+        .pd-shot-bar span:nth-child(2) { background: #ffbd2e; }
+        .pd-shot-bar span:nth-child(3) { background: #27c93f; }
+        .pd-shot-bar em {
+            margin-left: auto; font-style: normal;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem; color: var(--text-muted); opacity: 0.6;
+            letter-spacing: 0.05em;
+        }
+        .pd-shot img { width: 100%; display: block; }
+        .pd-band { padding: 3.5rem 0; border-top: 1px solid var(--border); }
+        .pd-alt { background: var(--surface-soft); }
+        .pd-band h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
+            font-weight: 700; color: var(--accent);
+            margin-bottom: 1.1rem; letter-spacing: -0.01em;
+        }
+        .pd-band h2 .kicker {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem; font-weight: 400;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--text-muted); margin-bottom: 0.5rem;
+        }
+        .pd-prose p {
+            font-size: 0.98rem; color: var(--text-muted);
+            line-height: 1.75; margin-bottom: 0.9rem; max-width: 68ch;
+        }
+        .pd-prose strong { color: var(--text); }
+        .pd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px; margin-top: 1.6rem;
+        }
+        .pd-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.3rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .pd-card:hover { border-color: rgba(255,215,0,0.35); transform: translateY(-3px); }
+        .pd-card i { font-size: 1.25rem; color: var(--accent); margin-bottom: 12px; display: block; }
+        .pd-card h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+        .pd-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+        .pd-steps { counter-reset: step; margin-top: 1.6rem; display: grid; gap: 12px; }
+        .pd-step {
+            display: flex; gap: 16px; align-items: flex-start;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.4rem;
+        }
+        .pd-step::before {
+            counter-increment: step;
+            content: '0' counter(step);
+            font-family: 'Orbitron', monospace;
+            font-weight: 900; font-size: 1.3rem;
+            color: var(--accent); opacity: 0.85;
+            line-height: 1.2; flex-shrink: 0;
+        }
+        .pd-step h4 { font-size: 0.92rem; color: var(--text); margin-bottom: 3px; }
+        .pd-step p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+        .pd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.4rem; }
+        .pd-chip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem; color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px; padding: 7px 16px;
+        }
+        .pd-chip i { color: var(--accent); margin-right: 6px; }
+        .pd-cta-final {
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .pd-cta-final::before {
+            content: '';
+            position: absolute;
+            left: 50%; bottom: -260px; transform: translateX(-50%);
+            width: 640px; height: 480px;
+            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .pd-cta-final h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            font-weight: 900; color: var(--text);
+            margin-bottom: 0.8rem;
+        }
+        .pd-cta-final p {
+            color: var(--text-muted); font-size: 0.95rem;
+            max-width: 52ch; margin: 0 auto 1.8rem; line-height: 1.7;
+        }
+        .pd-note {
+            border: 1px solid rgba(255,215,0,0.15);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            background: rgba(255,215,0,0.04);
+            margin-bottom: 2rem;
+        }
+        .pd-note p { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+        .pd-note i { color: var(--accent); margin-right: 8px; }
+        @media (max-width: 600px) {
+            .pd-hero { padding: 2.5rem 0 3rem; }
+            .pd-band { padding: 2.5rem 0; }
+            .pd-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-root="../../">
+    <div id="site-nav"></div>
+    <main>
+        <section class="pd-hero">
+            <div class="container">
+                <a class="pd-back reveal" href="../"><i class="fas fa-arrow-left"></i> All Projects</a>
+                <p class="pd-eyebrow reveal"><i class="fas fa-brain"></i> AI Research &middot; Graph Retrieval-Augmented Generation</p>
+                <h1 class="pd-title reveal"><span class="accent">StructGraph</span>-RAG</h1>
+                <p class="pd-pitch reveal">A zero-framework, structure-aware Graph-RAG research project in Python. It preserves document structure during ingestion, couples vector-based candidate discovery with deterministic graph expansion, and keeps retrieval decisions inspectable through a visual trace — built without LangChain, LlamaIndex, or Chroma in the core.</p>
+                <div class="pd-badges reveal delay-1">
+                    <span class="pd-badge"><i class="fas fa-terminal"></i> Python 3.10+</span>
+                    <span class="pd-badge"><i class="fas fa-code-branch"></i> Standard Library First</span>
+                    <span class="pd-badge"><i class="fas fa-network-diagram"></i> Adjacency-List Graph</span>
+                    <span class="pd-badge"><i class="fas fa-vector-square"></i> Vector + Graph Expansion</span>
+                    <span class="pd-badge"><i class="fas fa-code"></i> Research Stage</span>
+                </div>
+                <div class="pd-ctas reveal delay-2">
+                    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/MubiruEltonFelix1/StructGraph-RAG"><i class="fab fa-github"></i> View on GitHub</a>
+                    <a class="btn btn-ghost" href="../"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-band pd-alt">
+            <div class="container">
+                <h2 class="reveal"><span class="kicker">// The Motivation</span> Why Structure Matters in RAG</h2>
+                <div class="pd-prose">
+                    <p class="reveal delay-1">Most retrieval-augmented generation pipelines treat documents as flat bags of chunks. Headings, sections, paragraphs, tables, and reading order get flattened into uniform vectors, and the structural cues that make a document meaningful are lost before retrieval even begins.</p>
+                    <p class="reveal delay-1">StructGraph-RAG takes a different path: it preserves structure during ingestion and represents both structural and semantic links in a small adjacency-list graph — no graph database required. Retrieval then combines vector-based candidate discovery with deterministic graph expansion, so the model retrieves context that respects how the document is actually organized.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-band">
+            <div class="container">
+                <h2 class="reveal"><span class="kicker">// Design Goals</span> What the Project Sets Out to Solve</h2>
+                <div class="pd-grid">
+                    <div class="pd-card reveal delay-1"><i class="fas fa-file-signature"></i><h4>Structure-Preserving Ingestion</h4><p>Headings, sections, paragraphs, tables, definitions, and reading order are preserved so context carries its original meaning rather than being reduced to anonymous chunks.</p></div>
+                    <div class="pd-card reveal delay-1"><i class="fas fa-sitemap"></i><h4>Graph Without a Graph DB</h4><p>Structural and semantic links live in a lightweight adjacency-list graph, keeping retrieval simple, dependency-free, and directly testable without heavy infrastructure.</p></div>
+                    <div class="pd-card reveal delay-2"><i class="fas fa-combine"></i><h4>Vector + Deterministic Expansion</h4><p>Vector search surfaces candidate nodes, then deterministic graph expansion walks the structure to pull in related context — combining semantic recall with structural precision.</p></div>
+                    <div class="pd-card reveal delay-2"><i class="fas fa-sliders-h"></i><h4>Bounded, Diverse Context</h4><p>Retrieved context stays within a configurable token budget, with normalized similarity and a diversity-selection step trimming redundant passages before they reach the model.</p></div>
+                    <div class="pd-card reveal delay-3"><i class="fas fa-balance-scale"></i><h4>Transparent Baselines</h4><p>Graph-RAG is compared against a flat-retrieval baseline, reporting where each approach performs better so decisions are evidence-based rather than assumed.</p></div>
+                    <div class="pd-card reveal delay-3"><i class="fas fa-search-plus"></i><h4>Inspectable Retrieval</h4><p>A visual trace makes retrieval decisions auditable — you can see which nodes were expanded, why, and how the final context was assembled.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-band pd-alt" id="how-it-works">
+            <div class="container">
+                <h2 class="reveal"><span class="kicker">// How It Works</span> From Document to Answer</h2>
+                <div class="pd-steps">
+                    <div class="pd-step reveal delay-1"><div><h4>Ingest with Structure</h4><p>Documents are parsed section by section, preserving headings, tables, paragraphs, and reading order instead of being flattened into uniform chunks.</p></div></div>
+                    <div class="pd-step reveal delay-1"><div><h4>Build the Graph</h4><p>Structural and semantic links between sections are recorded in an adjacency-list graph, capturing how parts of the document relate to one another.</p></div></div>
+                    <div class="pd-step reveal delay-2"><div><h4>Retrieve &amp; Expand</h4><p>Vector search finds candidate nodes, then deterministic graph expansion walks adjacent structure to gather surrounding context without overshooting the token budget.</p></div></div>
+                    <div class="pd-step reveal delay-3"><div><h4>Trim &amp; Diversify</h4><p>Redundant context is removed using normalized similarity and diversity selection, leaving a compact, high-signal passage set for the model to answer from.</p></div></div>
+                    <div class="pd-step reveal delay-3"><div><h4>Trace the Decision</h4><p>Every retrieval step is logged so the final answer can be traced back to the exact sections and graph edges that produced it.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-band">
+            <div class="container">
+                <h2 class="reveal"><span class="kicker">// Architecture Principles</span> Zero Framework, Replaceable Parts</h2>
+                <div class="pd-chips reveal delay-1">
+                    <span class="pd-chip"><i class="fas fa-code"></i> Standard Library First</span>
+                    <span class="pd-chip"><i class="fas fa-plug"></i> No LangChain / LlamaIndex / Chroma Core</span>
+                    <span class="pd-chip"><i class="fas fa-exchange-alt"></i> Replaceable Parsers &amp; Embeddings</span>
+                    <span class="pd-chip"><i class="fas fa-robot"></i> Replaceable LLM Providers</span>
+                    <span class="pd-chip"><i class="fas fa-layer-group"></i> Swappable Downstream Integrations</span>
+                    <span class="pd-chip"><i class="fas fa-vial"></i> Typed Module Boundaries</span>
+                </div>
+                <p class="reveal delay-2" style="max-width:68ch;margin-top:1.6rem;color:var(--text-muted);">Parsers, embedding backends, LLM providers, and downstream integrations are all designed to be swapped behind narrow interfaces, so the core stays small, testable, and framework-free.</p>
+            </div>
+        </section>
+
+        <div class="pd-note reveal delay-1">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Research stage.</strong> The repository currently holds typed module boundaries and implementation TODOs. It does not yet parse production documents, compute embeddings, retrieve context, call an LLM, or render the inspector UI. The README describes the intended design, not completed or benchmarked capabilities.</p>
+        </div>
+
+        <section class="pd-cta-final">
+            <div class="container">
+                <h2 class="reveal">Build Retrieval That <span style="color:var(--accent);">Remembers Structure</span></h2>
+                <p class="reveal delay-1">StructGraph-RAG is an open research project exploring how graph-aware retrieval can outperform flat chunking. Follow the design, contribute an implementation, or adapt the ideas to your own pipeline.</p>
+                <div class="pd-ctas reveal delay-2" style="justify-content:center;margin-bottom:0;">
+                    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/MubiruEltonFelix1/StructGraph-RAG"><i class="fab fa-github"></i> View on GitHub</a>
+                    <a class="btn btn-ghost" href="../"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../../assets/js/layout.js"></script>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
