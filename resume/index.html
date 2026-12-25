@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <title>Resume / CV | Mubiru Elton Felix</title>
+    <meta name="description" content="Curriculum Vitae of Mubiru Elton Felix — Software Engineering Student at MUST, ML Systems Builder, DevFest Speaker, and Community Leader.">
+    <link rel="canonical" href="https://mubirueltonfelix.com/resume/index.html">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Resume / CV | Mubiru Elton Felix">
+    <meta property="og:description" content="Software Engineering student at Mbarara University focused on ML from scratch, Edge AI on Android, and backend systems.">
+    <meta property="og:url" content="https://mubirueltonfelix.com/resume/index.html">
+    <meta property="og:image" content="https://mubirueltonfelix.com/assets/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../tokens.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <style>
+        .cv-page { padding: 2.5rem 0 4.5rem; }
+        .cv-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .cv-sheet {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.8rem;
+        }
+        .cv-header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+            color: var(--text);
+            margin-bottom: 0.35rem;
+        }
+        .cv-header h1 span { color: var(--accent); }
+        .cv-role {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            margin-bottom: 0.7rem;
+        }
+        .cv-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .cv-contact-row a:hover { color: var(--accent); }
+        .cv-contact-row i { color: var(--accent); margin-right: 5px; }
+        .cv-section { margin-bottom: 1.85rem; }
+        .cv-section:last-child { margin-bottom: 0; }
+        .cv-section h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.98rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        .cv-item { margin-bottom: 1.05rem; }
+        .cv-item:last-child { margin-bottom: 0; }
+        .cv-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.2rem;
+        }
+        .cv-item-top h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+        .cv-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--accent);
+        }
+        .cv-org {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+        .cv-item p, .cv-list li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .cv-list {
+            margin: 0.35rem 0 0 1.2rem;
+        }
+        .cv-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.9rem;
+        }
+        .cv-skill-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.95rem 1.05rem;
+        }
+        .cv-skill-box h4 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin: 0 0 0.35rem;
+        }
+        .cv-skill-box p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .cv-sheet { padding: 1.4rem; }
+        }
+        @media print {
+            body { background: #fff !important; color: #111 !important; }
+            body::before, #site-nav, #site-footer, .cv-toolbar { display: none !important; }
+            .cv-page { padding: 0 !important; margin: 0 !important; }
+            .cv-sheet { border: none !important; background: #fff !important; padding: 0 !important; max-width: 100% !important; }
+            .cv-header h1, .cv-item-top h3 { color: #111 !important; }
+            .cv-header h1 span, .cv-section h2, .cv-date, .cv-skill-box h4 { color: #9a6e00 !important; }
+            .cv-role, .cv-contact-row, .cv-org, .cv-item p, .cv-list li, .cv-skill-box p { color: #333 !important; }
+            .cv-skill-box { background: #f8f8f8 !important; border-color: #ddd !important; }
+        }
+    </style>
+</head>
+
+<body data-root="../">
+    <div id="site-nav"></div>
+
+    <main class="section cv-page">
+        <div class="container">
+            <div class="cv-toolbar" style="max-width:920px;margin-inline:auto;">
+                <a href="../index.html" class="btn btn-ghost"><i class="fas fa-arrow-left" style="margin-right:6px;"></i> Back to Portfolio</a>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary" onclick="window.print()"><i class="fas fa-print" style="margin-right:6px;"></i> Print / Save as PDF</button>
+                    <a href="../contact/index.html" class="btn btn-ghost"><i class="fas fa-envelope" style="margin-right:6px;"></i> Contact</a>
+                </div>
+            </div>
+
+            <article class="cv-sheet">
+                <header class="cv-header">
+                    <div>
+                        <h1>Mubiru <span>Elton Felix</span></h1>
+                        <p class="cv-role">Software Engineering Student &middot; Machine Learning Builder &middot; Tech Community Leader</p>
+                        <div class="cv-contact-row">
+                            <span><i class="fas fa-location-dot"></i> Mbarara &amp; Kampala, Uganda</span>
+                            <a href="mailto:mubirueltonfelix@gmail.com"><i class="fas fa-envelope"></i> mubirueltonfelix@gmail.com</a>
+                            <a href="tel:+256780204995"><i class="fas fa-phone"></i> +256 780 204 995</a>
+                            <a href="https://github.com/MubiruEltonFelix1" target="_blank" rel="noopener"><i class="fab fa-github"></i> MubiruEltonFelix1</a>
+                            <a href="https://www.linkedin.com/in/mubiru-elton-felix-9ab50a1b0/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="cv-section">
+                    <h2>Profile</h2>
+                    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
+                        BSc Software Engineering student at Mbarara University of Science &amp; Technology (MUST) focused on neural network fundamentals from scratch, on-device Edge AI on Android (Gemini Nano, Gemma, LiteRT), and scalable full-stack web systems. Active technical speaker and leader across five student and developer communities in Uganda.
+                    </p>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Technical Stack</h2>
+                    <div class="cv-skills-grid">
+                        <div class="cv-skill-box">
+                            <h4>ML &amp; Edge AI</h4>
+                            <p>Python, NumPy, PyTorch, TensorFlow, LiteRT (INT4/INT8 quantization), JAX, Gemma, Android AICore</p>
+                        </div>
+                        <div class="cv-skill-box">
+                            <h4>Web &amp; Backend</h4>
+                            <p>React, Next.js, TypeScript, JavaScript, Node.js, SQL, Supabase Realtime, AWS Bedrock</p>
+                        </div>
+                        <div class="cv-skill-box">
+                            <h4>Engineering Practices</h4>
+                            <p>Git &amp; GitHub workflows, first-principles numerical debugging, technical writing, public speaking</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Selected Projects &amp; Hackathon Outcomes</h2>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>Diri Uganda &mdash; Digital Safety &amp; Rights Platform</h3>
+                            <span class="cv-date">1st Place &middot; Youth IGF 2026</span>
+                        </div>
+                        <div class="cv-org">React &middot; Supabase &middot; WhatsApp Bot &middot; USSD Simulator &middot; Accessibility Tools</div>
+                        <p>Led team build of an accessibility-first digital rights training and certification platform with multilingual WhatsApp and offline USSD access; showcased at the Uganda National Internet Governance Forum.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>MoMo Scam Checker</h3>
+                            <span class="cv-date">2nd Place &middot; Build With AI Mak 2026</span>
+                        </div>
+                        <div class="cv-org">Gemini Extraction &middot; USSD Simulation &middot; Team Tech Clan</div>
+                        <p>Built an AI-powered mobile money scam reporting and verification prototype in 48 hours at the GDG on Campus Makerere and MLH hackathon.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>BrainBolt &middot; Real-Time Quiz Arena</h3>
+                            <span class="cv-date">2026</span>
+                        </div>
+                        <div class="cv-org">React &middot; TypeScript &middot; Supabase Realtime &middot; AWS Bedrock</div>
+                        <p>Built a multiplayer live quiz arena with room-code entry, solo/team/league play, and AI-assisted quiz generation via AWS Bedrock.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>SmartFarmer &amp; VibeSense</h3>
+                            <span class="cv-date">2026</span>
+                        </div>
+                        <div class="cv-org">TensorFlow / MobileNet &middot; IoT Vibration Analysis</div>
+                        <p>Shipped SmartFarmer for mobile crop disease diagnosis with confidence scores, and VibeSense for smartphone-based predictive machine vibration monitoring.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>TinyCNN &amp; The Residual Stream</h3>
+                            <span class="cv-date">2026</span>
+                        </div>
+                        <div class="cv-org">Python &middot; NumPy &middot; JAX &middot; From-Scratch Deep Learning</div>
+                        <p>Implemented forward/backpropagation, convolutional primitives, BPE tokenization, and transformer building blocks from scratch without black-box frameworks.</p>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Speaking &amp; Community Leadership</h2>
+                    <ul class="cv-list">
+                        <li><strong>Speaker, DevFest Mbarara 2026 (GDG Cloud Mbarara, Oct 2026):</strong> Delivered <em>"Edge AI on Android: Running Local Gemini Nano &amp; Gemma Models with LiteRT"</em> covering quantization, hardware delegates, and offline-first mobile inference.</li>
+                        <li><strong>President, MUCOSA (Apr 2026 &ndash; Present):</strong> Leading the Mbarara University Computing Students Association, Friday tech sessions, mentorship, and career guidance days.</li>
+                        <li><strong>GitHub Campus Experts (Cohort 2027):</strong> Building technical communities on campus through workshops, mentorship, and open-source collaboration.</li>
+                        <li><strong>AWS Student Builders Group Lead &middot; MUST (2026 &ndash; Present):</strong> Leading cloud workshops and hands-on AWS learning sessions at Mbarara University.</li>
+                        <li><strong>Co-Organiser, Global AI Mbarara (May 2026 &ndash; Present) &amp; Student Lead, DeepMinds AI Mbarara (Mar 2026 &ndash; Present):</strong> Co-organising events including Agent Camp 2026 and student AI research circles.</li>
+                    </ul>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Education</h2>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>BSc in Software Engineering</h3>
+                            <span class="cv-date">2025 &ndash; Present</span>
+                        </div>
+                        <div class="cv-org">Mbarara University of Science &amp; Technology (MUST)</div>
+                        <p>Focus on data engineering, backend systems, numerical computing, and machine learning systems.</p>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-item-top">
+                            <h3>O-Level &amp; A-Level</h3>
+                            <span class="cv-date">2018 &ndash; 2024</span>
+                        </div>
+                        <div class="cv-org">St. Mary&rsquo;s Kitende</div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

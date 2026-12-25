@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <title>Quantization with LiteRT: Fitting LLMs Into Phone Memory | Elton Blog</title>
+    <meta name="description" content="Connected to my DevFest Mbarara 2026 talk: an intuitive breakdown of how INT8 and INT4 quantization shrink Gemma models for LiteRT on Android without losing usefulness.">
+    <link rel="canonical" href="https://mubirueltonfelix.com/blog/quantization-with-litert.html">
+    <meta property="og:title" content="Quantization with LiteRT: Fitting LLMs Into Phone Memory">
+    <meta property="og:description" content="How INT8 and INT4 quantization, scale factors, and GPU/NPU hardware delegates make local Gemma models fast on Android phones.">
+    <meta property="og:url" content="https://mubirueltonfelix.com/blog/quantization-with-litert.html">
+    <meta property="og:image" content="https://mubirueltonfelix.com/events/devfest-mbarara-2026-talk.webp">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../tokens.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="blog.css">
+    <style>
+        .article-page { padding: 34px 20px 60px; }
+        .article-container { max-width: 780px; margin: 0 auto; }
+        .article-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+        .article-header .post-category { display: inline-block; margin-bottom: 10px; }
+        .article-header h1 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
+        .article-header .article-meta { display: flex; gap: 16px; align-items: center; color: var(--text-muted); font-size: 0.82rem; font-family: 'IBM Plex Mono', monospace; flex-wrap: wrap; }
+        .article-header .article-meta i { color: var(--accent); margin-right: 4px; font-size: 0.7rem; }
+        .article-content { color: var(--text-muted); line-height: 1.82; font-size: 1rem; }
+        .article-content h2 { color: var(--text); font-size: 1.48rem; font-weight: 700; margin: 38px 0 14px; letter-spacing: -0.01em; }
+        .article-content h3 { color: var(--accent); font-size: 1.14rem; font-weight: 600; margin: 26px 0 10px; }
+        .article-content p { margin-bottom: 18px; }
+        .article-content ul, .article-content ol { margin: 12px 0 20px 22px; }
+        .article-content li { margin-bottom: 9px; }
+        .article-content code { background: var(--surface-soft); color: var(--accent); padding: 2px 7px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
+        .article-content pre { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 18px; overflow-x: auto; margin: 20px 0; }
+        .article-content pre code { background: none; padding: 0; color: var(--text); line-height: 1.65; }
+        .article-content strong { color: var(--text); }
+        .article-content .highlight-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 1.8rem 0; }
+        .article-content .highlight-box h4 { color: var(--accent); margin-bottom: 8px; font-size: 0.96rem; }
+        .article-content .highlight-box p { font-size: 0.93rem; margin-bottom: 0; }
+        .article-content .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border: 1px solid rgba(255,215,0,0.25); border-radius: 8px; transition: all 0.25s; margin: 4px 0; }
+        .article-content .project-link:hover { background: rgba(255,215,0,0.06); border-color: var(--accent); gap: 10px; }
+        .math-pill {
+            display: block; margin: 18px 0; padding: 16px 20px; background: var(--surface);
+            border: 1px solid rgba(245, 197, 24, 0.25); border-radius: 10px;
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; color: var(--accent); text-align: center;
+        }
+        .size-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0 24px; }
+        .size-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+        .size-card .sc-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+        .size-card h4 { color: var(--text); font-size: 1.05rem; margin: 0 0 6px; }
+        .size-card p { font-size: 0.84rem; line-height: 1.55; margin: 0; }
+        .pull-quote { font-size: 1.18rem; color: var(--accent); font-weight: 500; line-height: 1.6; margin: 2rem 0; padding: 4px 1rem; border-left: 3px solid var(--accent); padding-left: 1.2rem; }
+        .article-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 36px; padding: 10px 20px; border: 1px solid var(--border); border-radius: 14px; transition: all 0.25s; }
+        .article-back:hover { border-color: var(--accent); background: rgba(255,215,0,0.04); }
+    </style>
+</head>
+<body data-root="../">
+<div id="site-nav"></div>
+
+<main class="article-page">
+<div class="container article-container">
+    <header class="article-header reveal">
+        <span class="post-category">// Edge AI &amp; Mobile ML</span>
+        <h1>Quantization with <span class="accent">LiteRT</span>: Fitting LLMs Into Phone Memory</h1>
+        <div class="article-meta">
+            <span><i class="fas fa-clock"></i> 8 min read</span>
+            <span><i class="fas fa-microphone-lines"></i> Connected to DevFest Mbarara 2026</span>
+            <span><i class="fas fa-tag"></i> LiteRT, INT4, Gemma, Android</span>
+        </div>
+    </header>
+
+    <div class="article-content reveal delay-1">
+        <p>Right after my talk at <strong>DevFest Mbarara 2026</strong> on running Gemini Nano and Gemma locally on Android, the same practical question came up in the hallway Q&amp;A: <em>"A 2-billion-parameter model sounds huge. How does that actually fit inside a mid-range Android phone without crashing the app?"</em></p>
+
+        <p>The short answer is <strong>quantization</strong>. And once you understand it from first principles, quantization stops looking like black magic and starts feeling like smart packing for a trip.</p>
+
+        <h2>Step 1: Why Full-Precision Weights Break Phones</h2>
+
+        <p>Every neural network is mostly a giant table of numbers (weights and biases). During training, frameworks store each number as a 32-bit floating-point value (<code>FP32</code>), which takes <strong>4 bytes</strong> per parameter so gradient updates can move smoothly in tiny steps.</p>
+
+        <p>Do the quick math on a 2-billion-parameter Gemma model:</p>
+
+        <div class="math-pill">2,000,000,000 parameters * 4 bytes (FP32) = ~8.0 GB just for raw weights!</div>
+
+        <p>An Android phone with 6 GB or 8 GB of total RAM also has to run the operating system, the camera, the UI, and the KV-cache for your conversation. Trying to load 8 GB of weights into memory triggers an instant <code>OutOfMemoryError</code>.</p>
+
+        <h2>Step 2: Packing Weights With Fewer Bits (The Ruler Analogy)</h2>
+
+        <p>Think about measuring the height of a doorway. You could write it down with 10 decimal places: <code>2.0418392814 meters</code>. Or you could round it to the nearest centimeter: <code>204 cm</code>.</p>
+
+        <p>Did you lose a tiny slice of precision? Yes. Can you still walk cleanly through the door without bumping your head? Absolutely.</p>
+
+        <p><strong>Quantization</strong> does the exact same thing to neural network weights. Instead of storing every weight with high-precision 32-bit decimals, we map the range of weights onto a smaller discrete grid using 8 bits (<code>INT8</code>) or 4 bits (<code>INT4</code>).</p>
+
+        <div class="size-grid">
+            <div class="size-card">
+                <div class="sc-tag">FP32 (32-bit)</div>
+                <h4>~8.0 GB (2B model)</h4>
+                <p>Great for training gradients, far too heavy for mobile RAM and battery.</p>
+            </div>
+            <div class="size-card">
+                <div class="sc-tag">INT8 (8-bit)</div>
+                <h4>~2.0 GB (4x smaller)</h4>
+                <p>256 discrete levels per weight. Very high accuracy retention for mobile CPUs and NPUs.</p>
+            </div>
+            <div class="size-card">
+                <div class="sc-tag">INT4 (4-bit)</div>
+                <h4>~1.0 to 1.3 GB (8x smaller)</h4>
+                <p>16 discrete levels per block with per-group scaling. Fits comfortably on phones.</p>
+            </div>
+        </div>
+
+        <h2>Step 3: How Numbers Actually Shrink (Scale and Zero-Point)</h2>
+
+        <p>Suppose a layer's weights sit between <code>-1.5</code> and <code>+1.5</code>. To pack them into 4-bit integers (say <code>-8</code> to <code>+7</code>), we compute a single <strong>scale factor</strong> for that group of weights:</p>
+
+<pre><code># Conceptual INT4 block quantization in plain Python
+weights = [-1.42, -0.31, 0.12, 1.48]
+max_abs = max(abs(w) for w in weights)
+scale = max_abs / 7.0  # map into [-7, +7]
+
+# Pack: store compact integers + one small scale number
+q_weights = [round(w / scale) for w in weights]
+
+# Restore at inference time
+approx_weights = [q * scale for q in q_weights]
+print("Quantized ints:", q_weights)
+print("Restored approx:", [round(x, 2) for x in approx_weights])</code></pre>
+
+        <p>That simple idea is why block-wise INT4 works so well: instead of one global scale for millions of weights (where one huge outlier crushes every normal weight to zero), we store one tiny scale factor per small group of 32 or 64 weights. Outliers stay protected inside their own block, and accuracy barely flinches.</p>
+
+        <div class="pull-quote">
+            "Quantization trades invisible decimal precision for huge wins in RAM, download size, and memory bandwidth."
+        </div>
+
+        <h2>Step 4: Why Memory Bandwidth Matters More Than Math Speed</h2>
+
+        <p>When generating text token by token on a phone, the CPU or GPU is rarely limited by raw multiplication speed. It is limited by <strong>memory bandwidth</strong>: how fast the chip can haul billions of weight bytes from RAM into the processor cache for every single generated word.</p>
+
+        <p>Shrinking weights from 32 bits down to 4 bits cuts the data moved per token by nearly 8x. In <strong>LiteRT</strong> (formerly TensorFlow Lite), combining INT4 or INT8 weights with <strong>GPU (OpenCL / Vulkan)</strong> or vendor <strong>NPU delegates</strong> keeps time-to-first-token snappy while preventing the device from overheating.</p>
+
+        <h2>Step 5: Practical Checklist Before You Ship on Android</h2>
+
+        <ul>
+            <li><strong>Budget total RAM, not just file size:</strong> Leave headroom for the KV-cache and Android UI, especially on 4 GB and 6 GB handsets common across Uganda.</li>
+            <li><strong>Download models on demand:</strong> Never stuff a 1.2 GB weight file inside your base APK. Fetch it on Wi-Fi after onboarding with clear progress feedback.</li>
+            <li><strong>Test real prompts after quantizing:</strong> Always evaluate domain accuracy (like local names, agriculture terms, or JSON formatting) after converting to INT4.</li>
+            <li><strong>Keep a graceful fallback:</strong> Detect device RAM and delegate support at runtime, and fall back cleanly to smaller tasks or cloud APIs when needed.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <h4><i class="fas fa-microphone-lines"></i> Watch &amp; Read the Full DevFest Context</h4>
+            <p>This post expands directly on the runtime and quantization section of my DevFest Mbarara 2026 talk, alongside how to choose between system-managed Gemini Nano and open-weight Gemma.</p>
+            <a href="../gallery/devfest-mbarara-2026/index.html" class="project-link" style="margin-top:12px;">
+                Read the DevFest Mbarara 2026 Talk Recap <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <a href="index.html" class="article-back"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+</div>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -49,6 +49,7 @@
                             <li><a href="${root}gallery/index.html">Events</a></li>
                             <li><a href="${root}projects/index.html">Projects</a></li>
                             <li><a href="${root}blog/index.html">Blog</a></li>
+                            <li><a href="${root}resume/index.html">Resume / CV</a></li>
                             <li><a href="${root}contact/index.html">Contact</a></li>
                         </ul>
                     </div>
@@ -57,7 +58,11 @@
                         <div class="social-links">
                             <a href="https://github.com/MubiruEltonFelix1" target="_blank" rel="noopener noreferrer" title="GitHub">GitHub</a>
                             <a href="https://www.linkedin.com/in/mubiru-elton-felix-9ab50a1b0/" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
+                            <a href="https://x.com/mubiruelton1" target="_blank" rel="noopener noreferrer" title="X / Twitter">X</a>
+                            <a href="https://www.youtube.com/@MubiruEltonFelix" target="_blank" rel="noopener noreferrer" title="YouTube">YouTube</a>
+                            <a href="https://dev.to/mubirueltonfelix" target="_blank" rel="noopener noreferrer" title="DEV Community">DEV</a>
                             <a href="https://www.tiktok.com/@mubirueltonfelix1" target="_blank" rel="noopener noreferrer" title="TikTok">TikTok</a>
+                            <a href="mailto:mubirueltonfelix@gmail.com" title="Email">Email</a>
                         </div>
                     </div>
                 </div>

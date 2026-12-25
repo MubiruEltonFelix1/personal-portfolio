@@ -7,6 +7,13 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <title>Mubiru Elton Felix | Machine Learning &amp; Software Engineering</title>
     <meta name="description" content="Portfolio of Mubiru Elton Felix — Software Engineering student at MUST, ML systems builder, DevFest speaker, and tech community leader in Uganda.">
+    <link rel="canonical" href="https://mubirueltonfelix.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mubiru Elton Felix | Machine Learning &amp; Software Engineering">
+    <meta property="og:description" content="Software Engineering student at MUST focused on neural networks from scratch, Edge AI on Android, and building tech communities in Uganda.">
+    <meta property="og:url" content="https://mubirueltonfelix.com/">
+    <meta property="og:image" content="https://mubirueltonfelix.com/events/Build_With_AI_Makerere/Build_With_AI_3.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -650,6 +657,61 @@
             margin: 0;
         }
 
+        /* ── Education & Journey Timeline ── */
+        .journey-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 1.25rem;
+        }
+        .edu-stack { display: grid; gap: 1rem; }
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem 1.45rem;
+        }
+        .edu-card .edu-year {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.3rem;
+        }
+        .edu-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 0.2rem; }
+        .edu-card .edu-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .edu-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.58; margin: 0; }
+        .milestone-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.45rem 1.6rem;
+        }
+        .milestone-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
+        .milestone-list li {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 0.85rem;
+            align-items: baseline;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .milestone-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .milestone-list .m-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .milestone-list strong { color: var(--text); }
+
         /* ── Home Article Cards ── */
         .home-article-grid {
             display: grid;
@@ -770,7 +832,9 @@
         /* ── Responsive ── */
         @media (max-width: 980px) {
             .home-hero-grid,
-            .events-feature-card {
+            .events-feature-card,
+            .journey-split,
+            .home-article-grid {
                 grid-template-columns: 1fr;
             }
             .hero-visual-wrap {
@@ -827,10 +891,12 @@
                             <span class="hero-role-pill"><i class="fas fa-microphone-lines"></i> DevFest Speaker</span>
                             <span class="hero-role-pill"><i class="fas fa-trophy"></i> Youth IGF Winner</span>
                             <span class="hero-role-pill"><i class="fab fa-aws"></i> AWS SBG Lead</span>
+                            <span class="hero-role-pill"><i class="fab fa-github"></i> GitHub Campus Expert</span>
                         </div>
                         <div class="hero-actions">
                             <a class="btn btn-primary" href="projects/index.html"><i class="fas fa-arrow-right" style="margin-right:6px;"></i> Explore Projects</a>
-                            <a class="btn btn-ghost" href="contact/index.html"><i class="fas fa-paper-plane" style="margin-right:6px;"></i> Get in Touch</a>
+                            <a class="btn btn-ghost" href="resume/index.html"><i class="fas fa-file-lines" style="margin-right:6px;"></i> View CV</a>
+                            <a class="btn btn-ghost" href="contact/index.html"><i class="fas fa-paper-plane" style="margin-right:6px;"></i> Contact</a>
                             <div class="hero-icon-links">
                                 <a class="hero-icon-btn" href="https://github.com/MubiruEltonFelix1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                                 <a class="hero-icon-btn" href="https://linkedin.com/in/mubiru-elton-felix-9ab50a1b0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -861,7 +927,7 @@
                         <div class="metric-label">Projects Shipped</div>
                     </div>
                     <div class="metric-cell">
-                        <div class="metric-num">4</div>
+                        <div class="metric-num">5</div>
                         <div class="metric-label">Tech Communities Led</div>
                     </div>
                     <div class="metric-cell">
@@ -958,9 +1024,9 @@
                         </div>
                         <div class="hp-body">
                             <h3>Diri Uganda</h3>
-                            <p>Digital safety training, assessment, and certification for young Ugandans &mdash; reachable over an accessibility-first web platform, WhatsApp bot, and USSD simulator.</p>
+                            <p>Winner of the Uganda Youth IGF 2026 hackathon &mdash; digital safety training, assessment, and certification reachable via an accessibility-first web app, WhatsApp bot, and USSD simulator.</p>
                             <div class="hp-tags">
-                                <span>React</span><span>Supabase</span><span>WhatsApp Bot</span><span>USSD</span>
+                                <span>1st Place Youth IGF</span><span>React</span><span>Supabase</span><span>USSD</span>
                             </div>
                             <div class="hp-actions">
                                 <a href="projects/diri-uganda/index.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Case Study</a>
@@ -1132,6 +1198,44 @@
                             <p>Building technical communities on campus, sharing knowledge, and empowering students through workshops, mentorship, and open-source collaboration.</p>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── EDUCATION & MILESTONES ─── -->
+        <section class="home-section">
+            <div class="container">
+                <div class="sec-header reveal">
+                    <span class="sec-kicker"><i class="fas fa-graduation-cap"></i> Education &amp; Milestones</span>
+                    <span class="sec-line"></span>
+                    <a href="resume/index.html" class="sec-link">Full Printable CV <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="journey-split">
+                    <div class="edu-stack reveal">
+                        <div class="edu-card">
+                            <div class="edu-year">2025 &ndash; Present</div>
+                            <h3>BSc in Software Engineering</h3>
+                            <div class="edu-sub">Mbarara University of Science &amp; Technology (MUST)</div>
+                            <p>Focused on data engineering, backend architecture, numerical computing, and machine learning systems from first principles.</p>
+                        </div>
+                        <div class="edu-card">
+                            <div class="edu-year">2018 &ndash; 2024</div>
+                            <h3>O-Level &amp; A-Level</h3>
+                            <div class="edu-sub">St. Mary&rsquo;s Kitende</div>
+                            <p>Built the analytical discipline and structured problem-solving habits behind my engineering work today.</p>
+                        </div>
+                    </div>
+
+                    <div class="milestone-card reveal delay-1">
+                        <ul class="milestone-list">
+                            <li><span class="m-date">Oct 2026</span><span><strong>DevFest Mbarara Speaker:</strong> Delivered first conference talk on Edge AI on Android with Gemini Nano, Gemma &amp; LiteRT.</span></li>
+                            <li><span class="m-date">Jul 2026</span><span><strong>1st Place, Youth IGF Hackathon:</strong> Built Diri Uganda and showcased it at the National Internet Governance Forum.</span></li>
+                            <li><span class="m-date">2026</span><span><strong>2nd Place, Build With AI Makerere:</strong> Built MoMo Scam Checker with Team Tech Clan at American Center Kampala.</span></li>
+                            <li><span class="m-date">Apr 2026</span><span><strong>MUCOSA President &amp; AWS SBG Lead:</strong> Leading student engineering sessions, workshops, and cloud initiatives at MUST.</span></li>
+                            <li><span class="m-date">Cohort 2027</span><span><strong>GitHub Campus Expert Trainee:</strong> Selected to grow campus open-source and technical community leadership.</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>

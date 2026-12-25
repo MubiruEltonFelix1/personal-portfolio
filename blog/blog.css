@@ -86,6 +86,79 @@
     color: var(--accent);
 }
 
+/* ---- Blog Filter & Search Controls ---- */
+.blog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.blog-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.blog-filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.blog-filter-btn:hover {
+    border-color: rgba(245, 197, 24, 0.4);
+    color: var(--text);
+}
+.blog-filter-btn.is-active {
+    border-color: var(--accent);
+    background: rgba(245, 197, 24, 0.14);
+    color: var(--accent);
+    font-weight: 600;
+}
+.blog-search-wrap {
+    position: relative;
+    min-width: 240px;
+    flex: 0 1 290px;
+}
+.blog-search-wrap i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+.blog-search-input {
+    width: 100%;
+    padding: 0.55rem 0.85rem 0.55rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+.blog-search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+.blog-empty-state {
+    display: none;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+}
+
 /* ---- Article Page ---- */
 .article-container { max-width:760px; margin:0 auto; }
 .article-header { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--border); }

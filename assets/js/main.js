@@ -208,17 +208,21 @@ function openWhatsAppOrFallbackToEmail({
         const mailSubject = encodeURIComponent(subject);
         const mailBody = encodeURIComponent(composedMessage);
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-        return;
+        return { method: 'email', mailtoUrl: `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}` };
     }
 
     const whatsappUrl = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(composedMessage)}`;
     const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const mailSubject = encodeURIComponent(subject);
+    const mailBody = encodeURIComponent(composedMessage);
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
 
     if (!popup) {
-        const mailSubject = encodeURIComponent(subject);
-        const mailBody = encodeURIComponent(composedMessage);
-        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+        window.location.href = mailtoUrl;
+        return { method: 'email-fallback', mailtoUrl };
     }
+
+    return { method: 'whatsapp', whatsappUrl, mailtoUrl };
 }
 
 function setupQuickMessage() {
@@ -238,6 +242,8 @@ function setupContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
+    const statusEl = document.getElementById('contactStatus');
+
     form.addEventListener('submit', event => {
         event.preventDefault();
         const name = form.querySelector('[name="name"]')?.value.trim() || '';
@@ -251,7 +257,7 @@ function setupContactForm() {
 
         if (!name || !email || !message) return;
 
-        openWhatsAppOrFallbackToEmail({
+        const result = openWhatsAppOrFallbackToEmail({
             name,
             email,
             organization,
@@ -260,5 +266,14 @@ function setupContactForm() {
             subject: customSubject || (inquiryType ? `[${inquiryType}] Inquiry from ${name}` : `Portfolio inquiry from ${name}`),
             channel
         });
+
+        if (statusEl) {
+            statusEl.style.display = 'block';
+            if (result.method === 'whatsapp') {
+                statusEl.innerHTML = `Opening WhatsApp with your message ready to send. Prefer email? <a href="${result.mailtoUrl}" style="color:var(--accent);text-decoration:underline;">Open in mail app instead</a>.`;
+            } else {
+                statusEl.innerHTML = `Opening your email app addressed to <strong style="color:var(--accent);">${CONTACT_EMAIL}</strong>. If no mail client opens, copy <code>${CONTACT_EMAIL}</code> from the card on the right.`;
+            }
+        }
     });
 }
