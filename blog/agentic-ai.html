@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <title>Agentic AI Explained: When AI Starts Doing Instead of Just Answering | Elton Blog</title>
+    <meta name="description" content="A plain-English guide to agentic AI: what it is, how it differs from regular chatbots, real examples, and why it matters for builders in Uganda and beyond.">
+    <meta property="og:title" content="Agentic AI Explained: When AI Starts Doing Instead of Just Answering">
+    <meta property="og:description" content="A plain-English guide to agentic AI.">
+    <meta property="og:image" content="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../tokens.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="blog.css">
+    <style>
+        .article-page { padding: 34px 20px 60px; }
+        .article-container { max-width: 780px; margin: 0 auto; }
+        .article-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+        .article-header .post-category { display: inline-block; margin-bottom: 10px; }
+        .article-header h1 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
+        .article-header .article-meta { display: flex; gap: 16px; align-items: center; color: var(--text-muted); font-size: 0.82rem; font-family: 'IBM Plex Mono', monospace; flex-wrap: wrap; }
+        .article-header .article-meta i { color: var(--accent); margin-right: 4px; font-size: 0.7rem; }
+        .article-content { color: var(--text-muted); line-height: 1.82; font-size: 1rem; }
+        .article-content h2 { color: var(--text); font-size: 1.48rem; font-weight: 700; margin: 38px 0 14px; letter-spacing: -0.01em; }
+        .article-content h3 { color: var(--accent); font-size: 1.14rem; font-weight: 600; margin: 26px 0 10px; }
+        .article-content p { margin-bottom: 18px; }
+        .article-content ul, .article-content ol { margin: 12px 0 20px 22px; }
+        .article-content li { margin-bottom: 9px; }
+        .article-content blockquote { border-left: 3px solid var(--accent); margin: 24px 0; padding: 14px 20px; background: rgba(255,215,0,0.04); color: var(--text); font-style: italic; border-radius: 0 8px 8px 0; }
+        .article-content code { background: var(--surface-soft); color: var(--accent); padding: 2px 7px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
+        .article-content strong { color: var(--text); }
+        .article-content .highlight-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 1.8rem 0; }
+        .article-content .highlight-box h4 { color: var(--accent); margin-bottom: 8px; font-size: 0.96rem; }
+        .article-content .highlight-box p { font-size: 0.93rem; margin-bottom: 0; }
+        .article-content .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border: 1px solid rgba(255,215,0,0.25); border-radius: 8px; transition: all 0.25s; margin: 4px 0; }
+        .article-content .project-link:hover { background: rgba(255,215,0,0.06); border-color: var(--accent); gap: 10px; }
+        .intuition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 20px 0 24px;
+        }
+        .intuition-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .intuition-card .ic-kicker {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+        .intuition-card h4 { color: var(--text); font-size: 0.96rem; margin: 0 0 6px; }
+        .intuition-card p { font-size: 0.85rem; line-height: 1.58; margin: 0; }
+        .article-illustration { margin: 28px 0; background: var(--surface-soft,#161616); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+        .article-illustration img, .article-illustration svg { width: 100%; display: block; }
+        .article-illustration figcaption { padding: 10px 16px; color: var(--text-muted); font-size: 0.78rem; text-align: center; border-top: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; }
+        .article-back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 36px; padding: 10px 20px; border: 1px solid var(--border); border-radius: var(--radius); transition: all 0.25s; }
+        .article-back:hover { border-color: var(--accent); background: rgba(255,215,0,0.04); }
+        .pull-quote { font-size: 1.18rem; color: var(--accent); font-weight: 500; line-height: 1.6; margin: 2rem 0; padding: 4px 1rem; border-left: 3px solid var(--accent); padding-left: 1.2rem; }
+        .timeline { display: flex; flex-direction: column; gap: 14px; margin: 1.5rem 0 2rem; }
+        .timeline-item { display: flex; gap: 14px; align-items: flex-start; }
+        .timeline-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; position: relative; }
+        .timeline-dot::after { content: ''; position: absolute; top: 14px; left: 6px; width: 2px; height: calc(100% + 14px); background: var(--border); }
+        .timeline-item:last-child .timeline-dot::after { display: none; }
+        .timeline-body { flex: 1; }
+        .timeline-body .tl-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+        .timeline-body h4 { font-size: 1rem; color: var(--text); margin: 2px 0 4px; }
+        .timeline-body p { font-size: 0.9rem; margin-bottom: 0; }
+        .code-block {
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 1.5rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+        .code-block .code-header {
+            color: var(--accent);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .code-block pre { margin: 0; color: #c9c9c9; line-height: 1.6; }
+        @media (max-width: 600px) {
+            .article-content { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body data-root="../">
+<div id="site-nav"></div>
+
+<main class="article-page">
+<div class="container article-container">
+    <header class="article-header reveal">
+        <span class="post-category">// AI &amp; Intelligent Agents</span>
+        <h1>Agentic AI Explained: When AI Starts <span class="accent">Doing</span> Instead of Just Answering</h1>
+        <div class="article-meta">
+            <span><i class="fas fa-clock"></i> 10 min read</span>
+            <span><i class="fas fa-tag"></i> Agentic AI, AI Agents, LLMs, Automation, AI in Uganda</span>
+        </div>
+    </header>
+
+    <div class="article-content reveal delay-1">
+
+        <p>The first time I used an AI chatbot, I asked it to plan a weekend trip to Mbarara. It gave me a beautiful list: visit Lake Bunyonyi, try the local Rolex, stop at the Igongo Cultural Centre. It was well written, helpful, and completely useless on its own. I still had to open Google, compare bus prices, find a guesthouse, check room availability, and book everything myself.</p>
+
+        <p>The AI could <em>talk</em> about the trip. It could not <em>take</em> the trip.</p>
+
+        <p>That gap between an AI that answers questions and an AI that gets things done is exactly what <strong>agentic AI</strong> is trying to close.</p>
+
+        <div class="pull-quote">"Regular AI is like a librarian who tells you where the books are. Agentic AI is like an assistant who goes to the shelf, pulls the right books, reads them, and writes the summary for you."</div>
+
+        <h2>What Is Agentic AI?</h2>
+
+        <p>Most AI tools people use today are <strong>reactive</strong>. You send a prompt, the model replies, and the conversation ends. It is a single turn: question in, answer out. That is useful, but it stops at talking.</p>
+
+        <p><strong>Agentic AI</strong> is different. It is AI that can plan steps, use tools, check its own work, and keep going until a task is complete, not just until a sentence is finished. Think of it as giving the AI not only a voice but also hands.</p>
+
+        <h3>The Core Loop: Plan, Act, Observe, Repeat</h3>
+
+        <p>An AI agent works in a simple cycle:</p>
+
+        <ol>
+            <li><strong>Plan:</strong> It breaks a goal into smaller steps. "Plan a trip" becomes "check dates, find transport, book accommodation, confirm itinerary."</li>
+            <li><strong>Act:</strong> It takes an action. It might search a website, call an API, or send an email.</li>
+            <li><strong>Observe:</strong> It looks at the result. Did the bus have seats? Was the guesthouse available?</li>
+            <li><strong>Repeat:</strong> If something failed, it adjusts and tries again. If it succeeded, it moves to the next step.</li>
+        </ol>
+
+        <p>This loop continues until the goal is met or the agent runs out of options. That is what makes it agentic: it acts with purpose instead of just responding.</p>
+
+        <figure class="article-illustration">
+            <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="720" height="300" fill="#0f0f0f" rx="12"/>
+                <text x="360" y="34" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="bold">REGULAR AI vs AGENTIC AI</text>
+
+                <!-- Regular AI -->
+                <rect x="40" y="60" width="300" height="210" rx="8" fill="#181818" stroke="#ff6b6b" stroke-width="1.5"/>
+                <text x="190" y="86" text-anchor="middle" fill="#ff6b6b" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="bold">Regular AI (Chatbot)</text>
+                <text x="190" y="114" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• You ask a question</text>
+                <text x="190" y="134" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• It gives an answer</text>
+                <text x="190" y="154" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Conversation ends</text>
+                <text x="190" y="174" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• You do the work yourself</text>
+                <text x="190" y="224" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="8.5">Great at talking. Nothing gets done.</text>
+
+                <!-- Agentic AI -->
+                <rect x="380" y="60" width="300" height="210" rx="8" fill="#181818" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="530" y="86" text-anchor="middle" fill="#22c55e" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="bold">Agentic AI</text>
+                <text x="530" y="114" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• You state a goal</text>
+                <text x="530" y="134" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• It plans the steps</text>
+                <text x="530" y="154" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• It uses tools and APIs</text>
+                <text x="530" y="174" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• It checks results and retries</text>
+                <text x="530" y="224" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="8.5">The task gets finished.</text>
+            </svg>
+            <figcaption>Regular AI answers. Agentic AI acts.</figcaption>
+        </figure>
+
+        <h2>What It Looks Like in Real Life</h2>
+
+        <p>Here are three examples that show the difference clearly.</p>
+
+        <div class="intuition-grid">
+            <div class="intuition-card">
+                <div class="ic-kicker">Travel Planning</div>
+                <h4>Regular AI</h4>
+                <p>Suggests destinations, writes an itinerary, and tells you what to pack.</p>
+                <h4>Agentic AI</h4>
+                <p>Checks flight prices, books the hotel, reserves a restaurant, and emails you the confirmation.</p>
+            </div>
+            <div class="intuition-card">
+                <div class="ic-kicker">Customer Support</div>
+                <h4>Regular AI</h4>
+                <p>Answers FAQ questions about refunds and shipping.</p>
+                <h4>Agentic AI</h4>
+                <p>Looks up your order, processes the refund, updates the shipping address, and closes the ticket.</p>
+            </div>
+            <div class="intuition-card">
+                <div class="ic-kicker">Coding Assistant</div>
+                <h4>Regular AI</h4>
+                <p>Writes a function and explains how it works.</p>
+                <h4>Agentic AI</h4>
+                <p>Reads the codebase, writes the code, runs the tests, fixes errors, and opens a pull request.</p>
+            </div>
+        </div>
+
+        <h2>Why This Matters for Builders</h2>
+
+        <p>If you are building software, agentic AI changes what you can ship. A regular chatbot can help users find information. An agent can complete workflows on their behalf. That moves AI from a <em>feature</em> to a <em>product</em>.</p>
+
+        <p>For student builders and small teams in places like Uganda, this is especially powerful. You do not need a large operations team to handle repetitive tasks. An agent can monitor inboxes, schedule appointments, reconcile data, or follow up on leads while you focus on building.</p>
+
+        <div class="highlight-box">
+            <h4><i class="fas fa-bulb" style="color:var(--accent);margin-right:6px;"></i> A Simple Agent in Pseudocode</h4>
+            <p>This is the mental model, not production code:</p>
+        </div>
+
+        <div class="code-block">
+            <div class="code-header"><i class="fas fa-robot"></i> Agent Loop (Pseudocode)</div>
+            <pre>goal = "Book a guesthouse in Mbarara for two nights"
+steps = plan(goal)           // ["search dates", "compare prices", "book room"]
+
+for each step in steps:
+    result = act(step)       // call a website or API
+    if not success(result):
+        adjust(plan)         // try a different date or option
+        continue
+    observe(result)          // record what happened
+
+notify_user("Booking confirmed")</pre>
+        </div>
+
+        <p>Notice that the agent does not stop after one answer. It keeps acting, observing, and adjusting until the goal is reached.</p>
+
+        <h2>The Honest Limitations</h2>
+
+        <p>Agentic AI is not magic, and it is not ready to run unsupervised on everything. Here are the real constraints:</p>
+
+        <ul>
+            <li><strong>It can go off track.</strong> An agent might follow the wrong path and keep repeating the same mistake.</li>
+            <li><strong>It costs more.</strong> Each step calls a model or an API, so a multi-step task costs more than a single chat response.</li>
+            <li><strong>It needs guardrails.</strong> You do not want an agent with access to your bank account or email making decisions without review.</li>
+            <li><strong>It is slower.</strong> Planning, acting, and observing take time. It is not instant like a chat reply.</li>
+        </ul>
+
+        <p>The best agents today still involve a human in the loop for important decisions. The AI proposes; the person approves.</p>
+
+        <h2>What Comes Next</h2>
+
+        <p>Agentic AI is still early. We are moving from chatbots that talk to assistants that act, and from there to agents that coordinate with other agents. The technology will get more reliable, cheaper, and easier to build with.</p>
+
+        <p>But the core idea is already clear: the most useful AI is not the one that sounds the smartest. It is the one that gets things done.</p>
+
+        <section class="pd-cta-final" style="border-top:none;padding-top:0;">
+            <div class="container">
+                <h2 class="reveal">From Chatting to <span style="color:var(--accent);">Doing</span></h2>
+                <p class="reveal delay-1">Agentic AI turns conversation into action. Whether you are building a travel planner, a support bot, or a coding assistant, the shift from "answering" to "acting" is where the real value lives.</p>
+                <div class="pd-ctas reveal delay-2" style="justify-content:center;margin-bottom:0;">
+                    <a class="btn btn-primary" href="../index.html"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                    <a class="btn btn-ghost" href="../projects/index.html"><i class="fas fa-folder-open"></i> View Projects</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="site-footer"></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
