@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <title>The History &amp; Evolution of Google's Gemma Model | Elton Blog</title>
-    <meta name="description" content="A personal, intuition-first story of Google's Gemma model family: from Hack 4 Bodas and knowledge distillation to Gemma 2, CodeGemma, PaliGemma, RecurrentGemma, and running models on phones in Africa.">
+    <meta name="description" content="From Hack 4 Bodas to DevFest Mbarara, I trace the evolution of Gemma through distillation, attention and the challenge of running AI on a phone.">
     <meta property="og:title" content="The History &amp; Evolution of Google's Gemma Model">
-    <meta property="og:description" content="How Google's open-weight Gemma models evolved, why knowledge distillation and sliding window attention work intuitively, and what they mean for builders in Uganda and on Android.">
+    <meta property="og:description" content="From Hack 4 Bodas to DevFest Mbarara, I trace the evolution of Gemma through distillation, attention and the challenge of running AI on a phone.">
     <meta property="og:image" content="../assets/images/logo.png">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -96,34 +96,33 @@
         <span class="post-category">// AI Models &amp; Intuition</span>
         <h1>The History &amp; Evolution of Google's <span class="accent">Gemma</span> Model</h1>
         <div class="article-meta">
-            <span><i class="fas fa-clock"></i> 9 min read</span>
+            <span><i class="fas fa-clock"></i> 5 min read</span>
             <span><i class="fas fa-tag"></i> Gemma, Knowledge Distillation, Edge AI, Uganda</span>
         </div>
     </header>
 
     <div class="article-content reveal delay-1">
+        <p>I almost scrolled past Google’s Gemma. Another small language model had arrived, and I couldn’t see what I’d do with it.</p>
 
-        <p>The first time I heard about Google's <strong>Gemma</strong>, I almost dismissed it as just another smaller model in a crowded AI news cycle. Then I walked into the <strong>Build with Gemma Uganda: Hack 4 Bodas</strong> hackathon at Makerere Innovation and Incubation Center with zero hands-on Gemma experience, and by the end of a single afternoon I was running and building with it on ordinary hardware.</p>
+        <p>Then I walked into Build with Gemma Uganda’s Hack 4 Bodas at Makerere Innovation and Incubation Center. I’d never used Gemma. By the end of that afternoon I was running it on ordinary hardware and building with it. The part I’d nearly dismissed, its size, was exactly what had let me get started.</p>
 
-        <p>Months later, that same model family carried me onto my very first conference stage at <strong>DevFest Mbarara 2026</strong>, where I gave a talk on running local Gemini Nano and Gemma models directly on Android phones with LiteRT.</p>
+        <p>Months later, I stood on my first conference stage at <a href="../gallery/devfest-mbarara-2026/index.html">DevFest Mbarara 2026</a> to talk about running models on Android. To explain why that afternoon at Makerere mattered, I want to take you back to a choice you make before writing a line of AI code.</p>
 
-        <p>To understand why Gemma mattered so much to me, and why it keeps punching far above its weight class, we need to look past benchmark tables and build real intuition for what changed under the hood.</p>
+        <h2>Where does the answer come from?</h2>
 
-        <div class="pull-quote">"Gemma proved that small open models do not win by being shrunk-down compromises. They win when smarter training and cleaner architecture replace brute-force size."</div>
+        <p>Imagine building a tool that turns a rider’s voice note, already transcribed into text, into a short pickup instruction. With a hosted language model, the app sends that text to a server and waits. What happens when the rider reaches a patch of weak coverage?</p>
 
-        <h2>Before Gemma: Why Closed APIs Felt Like a Wall</h2>
+        <p>If the model is already on the phone, the text can stay there and the app can keep working offline. Now you have a different problem. You have to fit the model into the same device that’s running maps, handling calls and trying to make its battery last until evening.</p>
 
-        <p>For years, Google's strongest language models lived behind locked API doors. PaLM, PaLM 2, and the early Gemini releases required API keys, billing cards, usage quotas, and a fast internet connection on every prompt. If you were a student in Mbarara or Kampala experimenting on a tight budget, you could call an endpoint, wait for a response, and hope your credits did not run out mid-hackathon.</p>
+        <p>In February 2024, Google released the first Gemma models in 2B and 7B sizes. The B stands for billions of parameters. Developers could download the weights under the Gemma terms and experiment with where the model ran. For a builder with a laptop, that made the question wonderfully concrete. Which one can I run here?</p>
 
-        <p>Meanwhile, the open-weight movement was accelerating. Meta released Llama in early 2023, and Mistral followed with Mistral 7B, proving that compact models could feel surprisingly sharp. On February 21, 2024, Google stepped into that movement with <strong>Gemma 1.0</strong>: open weights derived from the same research lineage as Gemini, released in <strong>2B</strong> and <strong>7B</strong> parameter sizes under a commercial-friendly license.</p>
+        <h2>What a smaller model can learn from a bigger one</h2>
 
-        <h2>Step 1: Why Can a 2B Model Sound So Smart? (Knowledge Distillation)</h2>
+        <p>Try finishing this sentence. “Please meet me at the main ___.”</p>
 
-        <p>If you only train a small neural network on raw text from scratch, it has to learn every grammar rule, fact, and nuance by staring at one "correct" next word at a time. Imagine a student trying to master software engineering solely by checking a multiple-choice answer key: "Answer is B."</p>
+        <p>You might say “gate”. Someone else might say “entrance”. If I hand you an answer sheet with only “gate” on it, you lose a useful piece of information. “Entrance” was a pretty good guess too. “Pineapple” was a long way off.</p>
 
-        <p>Now imagine instead that a senior engineer sits beside that student and says: <em>"Answer B is best here, C is a reasonable second choice, and A would cause a memory leak."</em></p>
-
-        <p>That is the core intuition behind <strong>knowledge distillation</strong>, one of the secrets behind Gemma's quality. Instead of learning only from hard right-or-wrong labels, the smaller Gemma student model learns from the rich probability distribution produced by a much larger Gemini teacher model. Those "runner-up probabilities" carry massive intuition about context, tone, and reasoning, letting a 2B or 9B model inherit habits that normally take far more parameters to discover alone.</p>
+        <p>A larger teacher model can assign probabilities to possible next tokens. A smaller student can learn from that distribution, including the relative plausibility of the alternatives. That training technique is called <strong>knowledge distillation</strong>. Google used it for the smaller Gemma 2 models. The teacher does its work during training, so you don’t have to carry it around on the phone.</p>
 
         <figure class="article-illustration">
             <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg">
@@ -143,95 +142,32 @@
                 <text x="557" y="116" text-anchor="middle" fill="#c9c9c9" font-family="IBM Plex Mono,monospace" font-size="10">2B / 9B / Edge-ready weights</text>
                 <text x="557" y="134" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="9">(Runs on laptops &amp; Android)</text>
             </svg>
-            <figcaption>Instead of memorizing raw tokens alone, a small Gemma model learns from the rich probability landscape of a giant teacher.</figcaption>
+            <figcaption>A student model learns from the teacher’s probabilities.</figcaption>
         </figure>
 
-        <h2>Step 2: How the Gemma Family Evolved</h2>
+        <h2>How the family branched out</h2>
 
-        <p>Google did not stop at one release. Across 2024 and beyond, Gemma grew from a pair of general text models into an entire ecosystem tailored for code, vision, edge speed, and mobile silicon:</p>
+        <p>In the spring of 2024, CodeGemma explored programming tasks, RecurrentGemma experimented with how a model remembers earlier text, and PaliGemma brought images into the conversation. You could start with a different question for each one. Can it finish this function? How much state must it keep? Can it answer a question about a photograph?</p>
 
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">February 2024</div>
-                    <h4>Gemma 1.0 (2B &amp; 7B)</h4>
-                    <p>Google's first open-weight milestone from Gemini research, supporting JAX, PyTorch, and Keras 3.0 with an 8K context window and permissive licensing.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">April 2024</div>
-                    <h4>CodeGemma, PaliGemma &amp; RecurrentGemma</h4>
-                    <p>Gemma branched into specialized abilities: code completion (CodeGemma), image plus text understanding with a SigLIP vision encoder (PaliGemma), and linear-time sequence modeling (RecurrentGemma).</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">June 2024</div>
-                    <h4>Gemma 2 (2.6B, 9B &amp; 27B)</h4>
-                    <p>An architectural leap where Gemma 2 27B outperformed models more than twice its size (like Llama 3 70B on several benchmarks), while 2.6B set a new bar for lightweight local inference.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">2025 to 2026</div>
-                    <h4>On-Device &amp; Multimodal Edge Era</h4>
-                    <p>Quantized Gemma checkpoints paired with LiteRT and MediaPipe brought sub-2GB local LLM inference directly onto Android handsets, powering offline-first developer builds.</p>
-                </div>
-            </div>
-        </div>
+        <p>Gemma 2 arrived that June, with the 2B version following in July. Reading its technical notes, I kept getting stuck on “interleaved sliding window attention”. Here’s the picture that helped me.</p>
 
-        <h2>Step 3: The Intuition Behind Gemma 2's Architecture</h2>
+        <p>Imagine a long chat with a rider. The latest message says “the blue one”. The previous few messages probably tell you which gate they mean. But the name of the school might be buried near the beginning. Reading only the latest lines is cheap. Sometimes you really do need to look further back.</p>
 
-        <p>When I first read the Gemma 2 technical notes, terms like <em>interleaved sliding window attention</em> and <em>logit soft-capping</em> sounded intimidating. Once I broke them down into everyday pictures, each design choice made complete sense:</p>
+        <p>Gemma 2 alternates layers that attend to a nearby window of tokens with layers that can look across the available context. That gives the model opportunities to connect distant details while saving work in the local layers.</p>
 
-        <div class="intuition-grid">
-            <div class="intuition-card">
-                <div class="ic-kicker">Attention Trick</div>
-                <h4>Interleaved Sliding Window</h4>
-                <p>Imagine reading a novel. You do not re-read page 1 every time you read a new sentence. You focus closely on the current page (local window) and glance back at the chapter summary every other layer (global attention). That saves massive compute and memory.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Memory Saver</div>
-                <h4>Grouped-Query Attention</h4>
-                <p>Instead of making every attention head store its own separate key and value notes in RAM, groups of heads share a common notebook. On phones with limited memory, cutting KV-cache bloat is the difference between smooth streaming and crashing.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Training Stability</div>
-                <h4>Logit Soft-Capping</h4>
-                <p>During training, raw confidence scores (logits) can shoot too high and make gradients explode. Soft-capping gently rounds off extreme scores with a smooth curve so the optimization steps stay calm and steady.</p>
-            </div>
-        </div>
+        <p>By 2025, Gemma 3 had brought image understanding to several sizes of the family, and Gemma 3n focused on devices with tight memory budgets. I find the history easier to remember when I follow the engineering question behind each release.</p>
 
-        <h3>What About RecurrentGemma?</h3>
+        <h2>Back to the rider’s phone</h2>
 
-        <p>Standard transformers compare every token against every previous token, which gets quadratically slower as a conversation grows longer. <strong>RecurrentGemma</strong> experimented with Griffin gated recurrent blocks that update a running hidden summary step by step. Think of it like carrying a concise notepad as you walk through a long book instead of carrying every single previous page in your hands. For CPU and edge hardware, that linear speed trade-off pointed straight toward faster local assistants.</p>
+        <p>I’d test our imaginary pickup assistant with two very similar messages. “Wait at the main gate” and “Don’t wait at the main gate. Use the side entrance.” Then I’d switch off mobile data and try again. A quick summary that drops the word “don’t” sends a rider to the wrong place.</p>
 
-        <h2>Step 4: Why Gemma Matters in Uganda and on Android</h2>
+        <p>That’s the kind of experiment I wish I’d thought of when I first saw the Gemma announcement. You can begin with a sentence you know well enough to judge. You can even write your test before you have a model.</p>
 
-        <p>Here in Uganda, open-weight compact models solve real infrastructure problems. Reliable high-speed fiber and cloud GPU credits are not guaranteed for every student or startup, yet almost everyone carries an Android phone in their pocket.</p>
-
-        <p>At <strong>Hack 4 Bodas</strong>, university teams went from zero Gemma knowledge to prototyping safer boda boda mobility tools in one afternoon because the weights were open and lightweight. And when I took the stage at <strong>DevFest Mbarara 2026</strong>, the exact same question came up from local developers: <em>"How do we actually fit a model like Gemma onto mid-range Android phones?"</em></p>
-
-        <div class="highlight-box">
-            <h4><i class="fas fa-mobile-screen-button" style="color:var(--accent);margin-right:6px;"></i> Connected Deep-Dive: DevFest Mbarara 2026</h4>
-            <p>Want to see how Gemma connects to Android AICore, Gemini Nano, and INT4 quantization with LiteRT? Read the full technical breakdown from my DevFest talk, and keep an eye out for the upcoming <strong>Quantization with LiteRT</strong> blog post.</p>
-            <a href="../gallery/devfest-mbarara-2026/index.html" class="project-link" style="margin-top:12px;">
-                Read the DevFest Talk Recap <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <h2>Closing Thought</h2>
-
-        <p>Gemma's real breakthrough was never just a leaderboard score. It was putting Gemini-grade research into weights small enough for a student laptop in Mbarara or an Android phone in Kampala. The future of AI is not going to be built inside one closed data center. It is going to be built locally, one experiment at a time, by developers who finally have the keys to inspect, quantize, and ship the models themselves.</p>
+        <p>At DevFest, developers wanted to know how the weights would fit on a phone in the first place. I worked through that question in <a href="quantization-with-litert.html">Quantization with LiteRT</a>. All you need for the first calculation is a phone calculator.</p>
 
         <figure class="article-illustration">
             <img src="../gemma_thumbnail.webp" alt="Google's Gemma model - history and evolution" loading="lazy" style="max-height:380px;object-fit:cover;">
-            <figcaption>From Hack 4 Bodas at Makerere to speaking on Gemma and LiteRT at DevFest Mbarara 2026.</figcaption>
+            <figcaption>From Hack 4 Bodas at Makerere to DevFest Mbarara.</figcaption>
         </figure>
 
         <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:10px;">
