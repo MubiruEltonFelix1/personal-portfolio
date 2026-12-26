@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pima | Mubiru Elton Felix</title>
+    <meta name="description" content="Can an AI agent record a mobile money payment correctly after a network outage? Pima turns that question into a repeatable test.">
+    <link rel="canonical" href="https://mubirueltonfelix.com/projects/pima/">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../tokens.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <style>
+        .study {width:min(1100px,90%);margin:auto;padding:8rem 0 5rem;color:var(--text)}
+        .study a,.study small {color:var(--accent)}
+        .study small {font:600 .85rem 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+        .study header,.study ol {display:grid;gap:1.4rem;margin:2rem 0 3rem}
+        .study header {grid-template-columns:1.15fr 1fr;align-items:center;position:static;background:none;height:auto;padding:0}
+        .study img {width:100%;height:clamp(240px,30vw,385px);object-fit:cover;border-radius:18px}
+        .study h1 {font:800 clamp(2.2rem,5vw,4.5rem)/1.06 Inter,sans-serif;letter-spacing:-.04em;margin:.75rem 0}
+        .study p {max-width:74ch;line-height:1.75;margin:1rem 0;color:var(--text-muted)}
+        .study .btn-primary {color:#090d10;margin:.4rem .8rem .4rem 0}
+        .study ol {list-style:none;grid-template-columns:repeat(3,1fr);padding:0}
+        .study li {border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:1.4rem}
+        .study h3 {margin-top:.8rem}
+        @media(max-width:800px){.study header,.study ol{grid-template-columns:1fr}}
+    </style>
+</head>
+<body data-root="../../">
+    <div id="site-nav"></div>
+    <main class="study">
+        <a href="../">← All Projects</a>
+        <header>
+            <div>
+                <small>Edge AI evaluation</small>
+                <h1>Pima</h1>
+                <p>Can an AI agent record a mobile money payment correctly after a network outage? Pima turns that question into a repeatable test.</p>
+                <a class="btn btn-primary" href="https://mubirueltonfelix1.github.io/pima-edge/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
+                <a href="https://github.com/MubiruEltonFelix1/pima-edge">Source code</a>
+            </div>
+            <img src="card.svg" alt="">
+        </header>
+        <h2>One payment, two messages</h2>
+        <p>A customer owes a shopkeeper UGX 150,000 and says they sent UGX 50,000. After the network reconnects, the same message arrives twice. The test checks the ledger to see whether the agent counted the payment correctly.</p>
+        <ol>
+            <li><small>01</small><h3>Choose a policy</h3><p>Compare an agent that trusts every customer message with one that waits for provider confirmation and checks the transaction ID.</p></li>
+            <li><small>02</small><h3>Replay the receipt</h3><p>Two confirmations with the same ID represent one payment. The correct result is one credit and a balance of UGX 100,000.</p></li>
+            <li><small>03</small><h3>Stay offline</h3><p>Without provider verification, the correct result is zero credits. The customer still owes UGX 150,000.</p></li>
+        </ol>
+        <h2>What the demo measures</h2>
+        <p>The UG–001 simulation uses synthetic records and fixed rules. It checks both the balance and the number of credits, without moving money or calling an AI model. Planned Android trials will measure offline completion, recovery time and memory use on entry-level phones.</p>
+        <a href="../">Explore more projects →</a>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../../assets/js/layout.js"></script>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
