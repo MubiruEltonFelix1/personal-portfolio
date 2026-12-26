@@ -392,10 +392,10 @@
             margin-bottom: 0.85rem;
         }
 
-        /* ── Featured Projects Showcase (2x2 Bento) ── */
+        /* ── Featured Projects Showcase ── */
         .home-projects-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.25rem;
         }
         .hp-card {
@@ -897,7 +897,7 @@
                 <!-- Architectural Metrics Strip -->
                 <div class="metrics-bar reveal delay-2">
                     <div class="metric-cell">
-                        <div class="metric-num">17</div>
+                        <div class="metric-num">18</div>
                         <div class="metric-label">Projects Shipped</div>
                     </div>
                     <div class="metric-cell">
@@ -987,59 +987,24 @@
                 <div class="sec-header reveal">
                     <span class="sec-kicker"><i class="fas fa-folder-open"></i> Featured Projects</span>
                     <span class="sec-line"></span>
-                    <a href="projects/index.html" class="sec-link">All 17 Projects <i class="fas fa-arrow-right"></i></a>
+                    <a href="projects/index.html" class="sec-link">All 18 Projects <i class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="home-projects-grid">
                     <article class="hp-card reveal">
                         <div class="hp-media">
-                            <span class="hp-badge">1st Place &middot; Youth IGF</span>
-                            <img loading="lazy" src="projects/diri-uganda/card.webp" alt="Diri Uganda digital safety platform">
+                            <span class="hp-badge">AI Evaluation</span>
+                            <img loading="lazy" src="projects/pima/card.svg" alt="">
                         </div>
                         <div class="hp-body">
-                            <h3>Diri Uganda</h3>
-                            <p>Winner of the Uganda Youth IGF 2026 hackathon &mdash; digital safety training, assessment, and certification reachable via an accessibility-first web app, WhatsApp bot, and USSD simulator.</p>
+                            <h3>Pima</h3>
+                            <p>Test how an AI agent handles a mobile money payment when the network drops and the same receipt arrives twice.</p>
                             <div class="hp-tags">
-                                <span>1st Place Youth IGF</span><span>React</span><span>Supabase</span><span>USSD</span>
+                                <span>Edge AI</span><span>Simulation</span><span>JavaScript</span>
                             </div>
                             <div class="hp-actions">
-                                <a href="projects/diri-uganda/index.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Case Study</a>
-                                <a href="https://diriuganda.online" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Live Site</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="hp-card reveal delay-1">
-                        <div class="hp-media">
-                            <span class="hp-badge">Event Booking</span>
-                            <img loading="lazy" src="https://mucosa-dinner-2027.vercel.app/media/gala-1-640.webp" alt="Guests at the previous MUCOSA dinner">
-                        </div>
-                        <div class="hp-body">
-                            <h3>MUCOSA Dinner 2027</h3>
-                            <p>Guests can verify their ticket code, explore the banquet hall, and reserve a seat for the 2027 MUCOSA Annual Dinner.</p>
-                            <div class="hp-tags">
-                                <span>Ticket Verification</span><span>Seat Booking</span><span>Vercel</span>
-                            </div>
-                            <div class="hp-actions">
-                                <a href="https://mucosa-dinner-2027.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt" style="margin-right:5px;"></i> Live Site</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="hp-card reveal">
-                        <div class="hp-media">
-                            <span class="hp-badge">IoT &middot; Predictive Maintenance</span>
-                            <img loading="lazy" src="projects/vibe-sense/dashboard.png" alt="VibeSense live machine health dashboard">
-                        </div>
-                        <div class="hp-body">
-                            <h3>VibeSense</h3>
-                            <p>Turns any smartphone or sensor into an early-warning system for industrial equipment &mdash; streaming live vibration signatures and issuing evidence-based anomaly alerts.</p>
-                            <div class="hp-tags">
-                                <span>IoT</span><span>Signal Analysis</span><span>Real-Time</span>
-                            </div>
-                            <div class="hp-actions">
-                                <a href="projects/vibe-sense/index.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Case Study</a>
-                                <a href="https://github.com/MubiruEltonFelix1/vibration-signature-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fab fa-github" style="margin-right:5px;"></i> GitHub</a>
+                                <a class="btn btn-primary btn-sm" href="projects/pima/index.html">Case Study</a>
+                                <a href="https://mubirueltonfelix1.github.io/pima-edge/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fas fa-external-link-alt" style="margin-right:5px;"></i> Live Demo</a>
                             </div>
                         </div>
                     </article>
@@ -1058,6 +1023,24 @@
                             <div class="hp-actions">
                                 <a href="projects/brainbolt/index.html" class="btn btn-primary btn-sm"><i class="fas fa-arrow-right" style="margin-right:5px;"></i> Case Study</a>
                                 <a href="https://mubirueltonfelix1.github.io/brain_bolt_landing_page/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hp-card reveal delay-2">
+                        <div class="hp-media">
+                            <span class="hp-badge">Event Booking</span>
+                            <img loading="lazy" src="https://mucosa-dinner-2027.vercel.app/media/gala-1-640.webp" alt="Guests at the previous MUCOSA dinner">
+                        </div>
+                        <div class="hp-body">
+                            <h3>MUCOSA Dinner 2027</h3>
+                            <p>Guests can verify their ticket code, explore the banquet hall, and reserve a seat for the 2027 MUCOSA Annual Dinner.</p>
+                            <div class="hp-tags">
+                                <span>Ticket Verification</span><span>Seat Booking</span><span>Vercel</span>
+                            </div>
+                            <div class="hp-actions">
+                                <a class="btn btn-primary btn-sm" href="projects/mucosa-dinner-2027/index.html">Case Study</a>
+                                <a href="https://mucosa-dinner-2027.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fas fa-external-link-alt" style="margin-right:5px;"></i> Live Site</a>
                             </div>
                         </div>
                     </article>
