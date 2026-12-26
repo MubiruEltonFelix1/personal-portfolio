@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <title>My Journey Into Neural Networks: From Confusion to Building | Elton Blog</title>
-    <meta name="description" content="How I moved from copying deep learning tutorials to understanding the math from step one: babies learning from fire, weights and biases, squared error functions, gradient descent, and building tiny_cnn from scratch.">
+    <meta name="description" content="Two guesses, one loss and a few lines of Python helped me understand how a neuron learns. Work through gradient descent with me.">
     <meta property="og:title" content="My Journey Into Neural Networks: From Confusion to Building">
-    <meta property="og:description" content="A personal deep learning story building intuition from step one: how a baby learns around fire, weights and biases, why gradients need functions, squared loss, and coding neural networks from scratch.">
+    <meta property="og:description" content="Two guesses, one loss and a few lines of Python helped me understand how a neuron learns. Work through gradient descent with me.">
     <meta property="og:image" content="../assets/images/logo.png">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -101,65 +101,30 @@
         <span class="post-category">// AI &amp; Deep Learning</span>
         <h1>My Journey Into Neural Networks: From Confusion to <span class="accent">Building</span></h1>
         <div class="article-meta">
-            <span><i class="fas fa-clock"></i> 12 min read</span>
+            <span><i class="fas fa-clock"></i> 6 min read</span>
             <span><i class="fas fa-tag"></i> Neural Networks, First Principles, Math Intuition</span>
         </div>
     </header>
 
     <div class="article-content reveal delay-1">
+        <p>For a few days, I felt like an AI engineer. I’d followed a YouTube tutorial, installed the libraries, typed <code>model.fit(X_train, y_train)</code> and watched the accuracy climb.</p>
 
-        <p>"Every expert was once a beginner who refused to stop asking why."</p>
+        <p>Then someone asked me, “How does the model actually know which numbers to change so it gets smarter?”</p>
 
-        <p>When I first saw what deep learning could do, it looked like magic. Machines were recognizing faces, reading handwritten digits, translating languages, and answering questions that used to belong only to humans. Naturally, I wanted in.</p>
+        <p>I froze. I could open another notebook and train another model. Give me a blank sheet of paper and a single neuron, though, and I couldn’t tell you what would happen next.</p>
 
-        <p>So I did what almost every excited beginner does. I opened YouTube tutorials, installed Python libraries, copied lines like <code>model.fit(X_train, y_train)</code>, and watched an accuracy number climb on my screen. For a few days, I felt like an AI engineer.</p>
+        <h2>The question I kept in my notebook</h2>
 
-        <p>Then someone asked me a simple question: <strong>"How does the model actually know which numbers to change so it gets smarter?"</strong></p>
+        <p>My first instinct was to study everything at once. I’d open a textbook, get a few pages into the calculus and close the tab. Eventually I started keeping a notebook of questions I could answer one at a time. Here’s the one I’d put at the top of the page today.</p>
 
-        <p>I froze. I could import TensorFlow and PyTorch, yet I could not explain what was happening inside a single neuron on a sheet of paper. That uncomfortable moment changed my entire path. I realized I did not want to just call deep learning libraries. I wanted to understand the mathematical implementation from step one.</p>
+        <p><strong>If I know how wrong I am, do I know which way to move?</strong></p>
 
-        <h2>Leaving Tutorial Comfort Behind</h2>
-
-        <p>In the beginning, moving from high-level tutorials to the math felt like hitting a brick wall. Every textbook threw terms at me all at once: linear algebra, weights, biases, activation functions, loss functions, partial derivatives, gradient descent, backpropagation.</p>
-
-        <p>I kept closing tabs because I tried to swallow an entire textbook in one night. Eventually, I slowed down and started keeping a notebook full of honest questions instead of copied definitions:</p>
-
-        <ul>
-            <li>How does a machine learn if nobody writes <code>if/else</code> rules for it?</li>
-            <li>What are weights and biases really doing in plain English?</li>
-            <li>Why do we use gradient descent, and why can it not work on a single raw value?</li>
-            <li>Why does almost every starter example use <code>(predicted - actual)^2</code> instead of just subtracting the two numbers?</li>
-        </ul>
-
-        <p>Fun fact: long before I ever wrote a neural network, Mr. Buri Gershom taught me Discrete Mathematics and Multivariable Calculus at university. Back then, I wondered when partial derivatives and optimization would ever matter outside an exam hall. Suddenly, those exact ideas became the missing puzzle pieces.</p>
-
-        <p>Everything finally clicked when I stopped staring at intimidating symbols and started building intuition from everyday life.</p>
-
-        <h2>Step 1: How a Baby Learns (The Fire and the Candle)</h2>
-
-        <p>Forget computers for two minutes. Think about how a baby learns about the world.</p>
-
-        <p>Imagine a toddler sitting in a room where a bright fire or candle flame is burning. To the baby, the flame looks warm, shiny, and interesting. Nobody has given him a physics textbook or an <code>if distance &lt; 5cm: pull_hand_back()</code> rule. So what does he do? He reaches out and touches it.</p>
-
-        <p>Ouch. It burns immediately.</p>
-
-        <p>That sharp pain is a <strong>feedback signal</strong>. The baby did not need a lecture. One painful mistake updated his internal memory: <em>fire hurts, stay far away</em>.</p>
-
-        <p>Now fast-forward to the next evening. There is a power blackout. No electricity, and the entire room is pitch dark. The only source of light in the house is that same candle flame sitting on a small table.</p>
-
-        <p>Now the baby faces a real problem:</p>
-
-        <ul>
-            <li>If he stays all the way across the room, he is completely safe from getting burned, <strong>but he cannot see anything in the dark</strong>.</li>
-            <li>If he crawls right onto the flame, he gets plenty of light, <strong>but he gets burned again</strong>.</li>
-        </ul>
-
-        <p>So he experiments carefully. He inches closer until the darkness fades enough to see his toys, and stops the moment the heat starts feeling uncomfortable. Through tiny adjustments forward and backward, he discovers the <strong>sweet spot</strong>: close enough for light, far enough not to burn.</p>
+        <p>Picture a candle in a dark room. Too far away and you can barely see the page. Too close and you feel the heat. Somewhere in between, you can read comfortably. Imagine someone gives your position a discomfort score of nine. Should you move closer or farther away?</p>
 
         <figure class="article-illustration">
             <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
                 <rect width="720" height="220" fill="#0f0f0f" rx="10"/>
-                <text x="360" y="26" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">STEP 1: LEARNING THROUGH FEEDBACK (THE CANDLE SWEET SPOT)</text>
+                <text x="360" y="26" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">LEARNING THROUGH FEEDBACK (THE CANDLE SWEET SPOT)</text>
 
                 <!-- Distance track -->
                 <line x1="70" y1="125" x2="650" y2="125" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
@@ -189,64 +154,27 @@
                 <path d="M 555 178 Q 470 198 385 178" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="4,3"/>
                 <text x="470" y="204" text-anchor="middle" fill="#c9c9c9" font-family="IBM Plex Mono,monospace" font-size="10">Move closer when dark</text>
             </svg>
-            <figcaption>Just like the baby adjusts distance between darkness and heat, a neural network adjusts numbers between two kinds of error.</figcaption>
+            <figcaption>The same discomfort score can mean too close or too far away.</figcaption>
         </figure>
 
-        <p>That is the entire heartbeat of deep learning. A neural network starts ignorant, makes a guess, feels how wrong that guess was, and adjusts itself so the next guess lands closer to the sweet spot.</p>
+        <p>You need another clue. You could move a little closer and see whether the score falls. That tiny experiment is a good way to meet the idea of a slope before we bring in derivatives.</p>
 
-        <h2>Step 2: Turning Intuition Into Numbers (Weights and Biases)</h2>
+        <h2>Two guesses with exactly the same loss</h2>
 
-        <p>Once I understood the baby analogy, weights and biases stopped feeling mysterious. They are just the knobs we turn to represent that exact decision mathematically.</p>
+        <p>Let’s give our neuron one input, 2, and ask it to produce 10. It multiplies the input by a weight <code>w</code> and adds a bias <code>b</code>. Start with the weight at 0.5 and the bias at zero. The first guess is <code>2 × 0.5 + 0 = 1</code>.</p>
 
-        <p>Suppose we want a tiny neuron to predict how far away from the candle we should sit (<code>prediction</code>) based on an input <code>x</code> (for example, how dark the room is, or how bright the candle is):</p>
+        <p>We’re nine below the target. Square the difference and we get a loss of 81. Now try a weight of 9.5. The guess jumps to 19. Nine above the target, and the loss is 81 again.</p>
 
-        <div class="math-pill">prediction = (w * x) + b</div>
+        <p>I’d pause here and draw those two guesses on paper. If you handed me only the number 81, I couldn’t tell you whether to raise the weight or lower it. That was the piece I’d been missing when I watched a loss value scroll past during training.</p>
 
-        <div class="step-cards">
-            <div class="step-card">
-                <div class="step-kicker">Knob 1: Weight (w)</div>
-                <h4>How strongly the input matters</h4>
-                <p>The weight controls sensitivity. If the candle burns much hotter (larger <code>x</code>), a bigger weight pushes our recommended distance back much faster. If <code>w</code> is near zero, the model barely reacts to <code>x</code>.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-kicker">Knob 2: Bias (b)</div>
-                <h4>Your starting baseline</h4>
-                <p>The bias is your built-in caution before any input arrives. Even when <code>x = 0</code>, <code>b</code> shifts the starting position so the model does not always have to start from zero.</p>
-            </div>
-        </div>
+        <h2>The slope gives us a direction</h2>
 
-        <p>When a network has hundreds or millions of neurons, it is still just layers of weights and biases taking inputs, multiplying, adding a baseline shift, and passing the result through an activation function (like ReLU or Sigmoid) so the network can bend around curved, real-world decisions instead of only drawing straight lines.</p>
-
-        <p>At the start of training, <code>w</code> and <code>b</code> are random guesses. Our baby does not know the safe distance yet. So how does the computer figure out whether to increase <code>w</code> or decrease <code>w</code>?</p>
-
-        <h2>Step 3: Why Gradient Descent Needs a Function, Not Just a Value</h2>
-
-        <p>Here is where I used to get stuck for weeks, and where calculus suddenly made total sense.</p>
-
-        <p>Suppose the safe sweet spot is <code>y_target = 30 cm</code> from the candle, and our random model guesses <code>y_hat = 10 cm</code> (way too close, ouch!). You might say: "Okay, the error is 20. Let's run gradient descent on 20!"</p>
-
-        <p><strong>Stop right there. You cannot run gradient descent on a standalone number!</strong></p>
-
-        <p>Think about what a gradient (or derivative) actually is: it measures the <strong>slope</strong>, meaning how fast Output A changes when you nudge Input B. A lonely number like <code>20</code> sitting by itself has no slope. It does not bend, it does not climb, and it does not tell you whether turning weight <code>w</code> up or down makes things better or worse.</p>
-
-        <p>Gradients only work on <strong>functions</strong>.</p>
-
-        <p>To give our network a landscape it can actually walk down, we turn the mistake into a <strong>loss function</strong> of our weights. And that brings us to one of the most famous formulas in machine learning:</p>
-
-        <div class="math-pill">Loss(w) = (y_hat - y_target)^2</div>
-
-        <p>Why do we take <code>(predicted_value - actual_value)</code> and <strong>square it</strong> instead of just leaving it as <code>predicted - actual</code>? There are three brilliant reasons:</p>
-
-        <ol>
-            <li><strong>Mistakes in opposite directions do not cancel out.</strong> Standing 10 cm too close (<code>-10</code>) and standing 10 cm too far (<code>+10</code>) are both bad. If you added raw errors across examples, <code>-10 + 10 = 0</code> would trick the model into thinking it was perfect! Squaring turns both into <code>+100</code>.</li>
-            <li><strong>Big errors hurt disproportionately more than tiny ones.</strong> Being 1 cm off gives a loss of <code>1^2 = 1</code> (a gentle nudge). Being 10 cm off into the fire gives <code>10^2 = 100</code> (an urgent correction). Just like the baby learning far faster from a painful burn than from mild warmth!</li>
-            <li><strong>It draws a smooth U-shaped bowl (a parabola).</strong> Unlike jagged corners or flat constants, <code>(value_1 - value_2)^2</code> is smooth and differentiable everywhere. At any point on that curve, you can take its derivative and immediately know both <em>how steep</em> the mistake is and <em>which way is downhill</em>.</li>
-        </ol>
+        <p>Keep the bias at zero for a moment. Our loss as a function of the weight is <code>L(w) = (2w − 10)²</code>. Try nudging 0.5 up to 0.6. The guess becomes 1.2 and the loss falls to 77.44. We’re heading the right way.</p>
 
         <figure class="article-illustration">
             <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
                 <rect width="720" height="240" fill="#0f0f0f" rx="10"/>
-                <text x="360" y="25" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">STEP 3 &amp; 4: THE (y_hat - y)^2 LOSS BOWL &amp; GRADIENT DESCENT</text>
+                <text x="360" y="25" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">THE (y_hat - y)^2 LOSS BOWL &amp; GRADIENT DESCENT</text>
 
                 <!-- Axes -->
                 <line x1="110" y1="195" x2="610" y2="195" stroke="#2a2a2a" stroke-width="1.2"/>
@@ -273,41 +201,22 @@
                 <path d="M 236 112 L 282 146" fill="none" stroke="#22c55e" stroke-width="2"/>
                 <circle cx="286" cy="149" r="4" fill="#22c55e"/>
             </svg>
-            <figcaption>Because L(w) = (w*x + b - y_target)^2 is a smooth function, its derivative tells us which direction steps downhill toward zero error.</figcaption>
+            <figcaption>With the bias fixed, the slope changes sign across the minimum.</figcaption>
         </figure>
 
-        <h2>Step 4: Walking Downhill Blindfolded (Gradient Descent)</h2>
+        <p>The derivative tells us the local slope without making a trial move for every weight. At our first guess, the slope of squared loss with respect to the guess is <code>2 × (1 − 10) = −18</code>. Each unit of weight changes the guess by two units, so the slope with respect to the weight is <code>−18 × 2 = −36</code>. Multiplying those two effects is the chain rule.</p>
 
-        <p>Imagine standing anywhere on the wall of that U-shaped bowl in a dark room. You cannot see the whole valley at once, yet you can feel the tilt of the ground right under your shoes.</p>
+        <p>Now let the bias move too. A unit of bias changes the guess by just one unit, so its gradient is −18. Suddenly we have an answer to the question that made me freeze. The weight and bias influence the same mistake by different amounts.</p>
 
-        <p>That tilt is the <strong>gradient</strong> (<code>dL / dw</code>).</p>
+        <h2>Predict the next line before you run it</h2>
 
-        <ul>
-            <li>If the ground slopes <strong>downward to your right</strong> (negative derivative), you step right (increase <code>w</code>).</li>
-            <li>If the ground slopes <strong>upward to your right</strong> (positive derivative), you step left (decrease <code>w</code>).</li>
-        </ul>
+        <p>Gradient descent subtracts a small multiple of each gradient. With a learning rate of 0.05, the weight becomes <code>0.5 − 0.05 × (−36) = 2.3</code>. The bias becomes 0.9. Our next guess is 5.5, and the loss falls to 20.25.</p>
 
-        <p>In math, that update rule fits in a single clean line:</p>
-
-        <div class="math-pill">w_new = w_old - learning_rate * (dL / dw)</div>
-
-        <p>Notice the minus sign! We subtract the gradient because we always want to walk <strong>against</strong> the uphill direction. And notice the <code>learning_rate</code>: that is simply our step size. If our steps are huge, we leap right past the bottom of the bowl and slam into the opposite wall (touching the fire again). If our steps are microscopic, the candle melts down before we ever reach a comfortable distance.</p>
-
-        <p>Backpropagation, which sounded terrifying to me at first, is literally just applying the <strong>chain rule</strong> from calculus so every weight in earlier layers gets its own slice of feedback about how much it contributed to the final error at the output.</p>
-
-        <div class="pull-quote">
-            "Once I stopped seeing backpropagation as magic and saw it as a chain of gentle nudges back through a function, the equations stopped scaring me."
-        </div>
-
-        <h2>Step 5: Putting the Math Into Python From Scratch</h2>
-
-        <p>Here is what all that theory looks like in real Python for a single neuron learning a target behavior without TensorFlow or PyTorch:</p>
-
-<pre><code># One neuron learning from error with squared loss and gradient descent
-x = 2.0          # input (e.g., darkness level)
+        <pre><code># One neuron learning from error with squared loss and gradient descent
+x = 2.0          # input
 y_target = 10.0  # desired sweet-spot output
 
-w = 0.5          # random starting weight
+w = 0.5          # starting weight
 b = 0.0          # starting bias
 lr = 0.05        # learning rate (step size)
 
@@ -325,43 +234,17 @@ for step in range(20):
     b -= lr * db
     print(f"step {step:02d} | guess={y_hat:.2f} | loss={loss:.4f}")</code></pre>
 
-        <p>The first time I ran a loop like this and watched the loss shrink from <code>81.0</code> down to <code>0.0001</code> using nothing but arithmetic and derivatives I wrote myself, everything changed. I was no longer guessing. I could actually see the network learn.</p>
+        <p>The first time I watched that 81 shrink towards zero using arithmetic I’d written myself, I finally had something I could explain on paper. Try changing the learning rate to 0.2. The first guess is still 1. The next is 19. Recognize those two numbers? The updates now jump straight across the bowl and land at the same height every time.</p>
 
-        <h2>Building From First Principles: tiny_cnn and The Residual Stream</h2>
+        <h2>What one neuron still can’t tell us</h2>
 
-        <p>Reading about neural networks and implementing one from scratch are two completely different worlds. It is like learning to swim from a textbook: until you jump into the water, you do not really know what buoyancy feels like.</p>
+        <p>There’s a catch in our little victory. A weight of 5 with zero bias gives us 10. So does a weight of zero with a bias of 10. Give those two neurons an input of 3 and one predicts 15 while the other sticks at 10. A perfect score on one example leaves a lot undecided.</p>
 
-        <p>That conviction led me to build <strong>tiny_cnn</strong>, a project where I implement neural network components from the matrix multiply up in Python and NumPy without deep learning frameworks. Every convolution, every activation, every forward pass, and every backward pass is written line by line so nothing hides behind a black box.</p>
+        <p>That’s why I’d give the neuron a second example next. If we want 3 to map to 15, which of those two solutions survives? You’re already thinking about what the training data teaches the model.</p>
 
-        <div class="highlight-box">
-            <h4><i class="fas fa-microchip"></i> tiny_cnn: From Scratch</h4>
-            <p>Building neural network primitives from raw NumPy arrays. Each layer is tested, visualized, and documented so that calling <code>model.fit()</code> in PyTorch or TensorFlow never feels mysterious again.</p>
-            <a href="../projects/tiny-cnn/index.html" class="project-link" style="margin-top:12px;">
-                View the Project <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
+        <p>I took that habit of working through one small case into <a href="../projects/tiny-cnn/index.html">tiny_cnn</a>, where I implemented neural network components in NumPy. When an array shape didn’t match, I’d draw the matrices. When training stalled, I learned to check the inputs and labels before adding another layer. I’ve been taking the same approach to transformers in <a href="../projects/the-residual-stream/index.html">The Residual Stream</a>.</p>
 
-        <p>Alongside it, I started <a href="../projects/the-residual-stream/index.html" style="color:var(--accent); font-weight: 600;">The Residual Stream</a>, where I am building a transformer architecture from absolute scratch in the same spirit, inspired by Andrej Karpathy's first-principles approach to deep learning.</p>
-
-        <h2>Hard Lessons Along the Way</h2>
-
-        <p>Writing the math myself also forced me to learn lessons that high-level tutorials gloss over:</p>
-
-        <ul>
-            <li><strong>Data matters more than architecture tweaks.</strong> Early on, when accuracy stalled, I kept adding layers and changing learning rates. Almost every time, the real culprit was unnormalized inputs, mismatched shapes, or noisy labels.</li>
-            <li><strong>Error messages are teachers, not insults.</strong> Every shape mismatch in NumPy forced me to draw out the exact matrix dimensions on paper until I understood what each axis meant.</li>
-            <li><strong>Slowing down made me faster.</strong> Asking "Can I explain this without looking at my notes?" before moving to the next topic saved me months of shallow memorization.</li>
-        </ul>
-
-        <div class="pull-quote">
-            "Confusion is not a sign to stop. It is just the brain asking for a clearer starting step."
-        </div>
-
-        <h2>What Comes Next</h2>
-
-        <p>Moving from copying tutorials to writing gradients by hand gave me something no certificate can replace: confidence that even complex architectures like CNNs, transformers, and quantized edge models are built out of ideas a human mind can grasp one step at a time.</p>
-
-        <p>If you are stuck staring at equations right now, do not give up. Start with a simple picture, like a baby learning around a candle flame. Turn the picture into weights, biases, and a smooth function. Take one small step downhill, and keep building.</p>
+        <p>If you’re staring at a tutorial and wondering why everyone else seems to understand it, borrow my blank sheet of paper. Write 1 and 19 at the top. By the time you can explain why both guesses cost 81 and why they need to move in opposite directions, you’ll have an answer I couldn’t give that day.</p>
 
         <div class="highlight-box" style="margin-top:2.5rem;">
             <h4><i class="fas fa-project-diagram"></i> Related Projects &amp; Next Reads</h4>
@@ -376,9 +259,7 @@ for step in range(20):
                     <i class="fas fa-book-open"></i> Evolution of Google's Gemma
                 </a>
             </p>
-            <p style="font-size:0.85rem;margin-top:8px;color:var(--text-muted);">
-                Coming soon in this series: Quantization with LiteRT, Building with AWS, and GitHub 101.
-            </p>
+            
         </div>
 
     </div>
