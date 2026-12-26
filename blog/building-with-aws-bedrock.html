@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <title>Building with AWS Bedrock: From Zero to AI-Powered Quiz Generation | Elton Blog</title>
-    <meta name="description" content="A practical journey into AWS Bedrock: understanding serverless AI infrastructure, building intuition for foundation models, and shipping real-time quiz generation for Brain Bolt Arena.">
+    <meta name="description" content="How a Lambda workshop at MUST brought Brain Bolt Arena to life, with a quiz prompt and a Node.js example using Amazon Bedrock.">
     <meta property="og:title" content="Building with AWS Bedrock: From Zero to AI-Powered Quiz Generation">
-    <meta property="og:description" content="How AWS Bedrock enabled instant quiz generation for Brain Bolt Arena, why serverless AI matters for student builders, and the intuition behind foundation model APIs.">
+    <meta property="og:description" content="How a Lambda workshop at MUST brought Brain Bolt Arena to life, with a quiz prompt and a Node.js example using Amazon Bedrock.">
     <meta property="og:image" content="../assets/images/logo.png">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -121,155 +121,33 @@
         <span class="post-category">// AWS &amp; Serverless AI</span>
         <h1>Building with <span class="accent">AWS Bedrock</span>: From Zero to AI-Powered Quiz Generation</h1>
         <div class="article-meta">
-            <span><i class="fas fa-clock"></i> 11 min read</span>
+            <span><i class="fas fa-clock"></i> 5 min read</span>
             <span><i class="fas fa-tag"></i> AWS Bedrock, Foundation Models, Brain Bolt Arena, Serverless AI</span>
         </div>
     </header>
 
     <div class="article-content reveal delay-1">
+        <p>There were AWS stickers for the top three finishers. Thirty-two students at MUST had joined the game on their phones, and everyone was waiting for the final leaderboard. A little earlier, I’d been teaching AWS Lambda. Now the room cared quite a lot about the difference between a trigger and a permission.</p>
 
-        <p>The first time I encountered <strong>AWS Bedrock</strong>, I am still a university student deep into building <strong>Brain Bolt Arena</strong> (<a href="https://brainboltarena.online" target="_blank" style="color:var(--accent);">brainboltarena.online</a>), a real-time quiz platform similar to Kahoot where hosts can create engaging trivia sessions for players. The platform was working smoothly, but one frustration kept coming up in user feedback: <em>"Coming up with fresh quiz questions on the fly is hard."</em></p>
+        <p>I hadn’t imagined this ending when I started building <a href="https://brainboltarena.online">Brain Bolt Arena</a>. I was thinking about how to get players into a live quiz quickly. It took me a while to appreciate how much work happens before anyone gets a room code.</p>
 
-        <p>Hosts wanted to launch games quickly, but crafting 10-20 quality quiz questions with multiple-choice answers took serious time and creativity. That's when AWS Bedrock entered the picture, not as a buzzword, but as the missing piece that would let hosts generate quiz questions <strong>instantly</strong>, right from the game interface.</p>
+        <h2>Try writing one good wrong answer</h2>
 
-        <div class="pull-quote">"AWS Bedrock proved that you do not need a PhD in machine learning or a custom GPU cluster to ship intelligent features. You need the right serverless API and a clear problem to solve."</div>
+        <p>Suppose you’ve just taught a workshop and you want to ask what happens when someone uploads a photo to an Amazon S3 bucket. You’ve configured an event notification to invoke a Lambda function. What starts the function?</p>
 
-        <h2>What is AWS Bedrock?</h2>
+        <p>The S3 event notification is the answer you’re looking for. Now you need three wrong answers. You could put “a keyboard” in there, but imagine a student choosing “the Lambda execution role” instead. Suddenly you’ve learned something about how they understand AWS.</p>
 
-        <p>At its core, <strong>Amazon Bedrock</strong> is a fully managed service that gives you API access to powerful <strong>foundation models (FMs)</strong> from leading AI companies, all without managing infrastructure, training pipelines, or model deployments yourself.</p>
+        <p>That role gives the function permission to do things once it runs, such as read the photo. The event notification tells S3 when to invoke the function. S3 also needs permission to invoke it. I can spend a good minute discussing that one choice with the room.</p>
 
-        <p>Think of it as the AWS equivalent of a model marketplace where you can call state-of-the-art AI through simple REST APIs:</p>
+        <p>Multiply that effort by ten questions and you’ll see why a host might decide to skip the quiz altogether. I wanted to give the host a draft while the lesson was still fresh.</p>
 
-        <ul>
-            <li><strong>Anthropic Claude</strong> for nuanced reasoning and long-context conversations</li>
-            <li><strong>AI21 Labs Jurassic</strong> for multilingual text generation</li>
-            <li><strong>Stability AI</strong> for image generation</li>
-            <li><strong>Cohere</strong> for embeddings and semantic search</li>
-            <li><strong>Meta Llama models</strong> for open-weight flexibility</li>
-            <li><strong>Amazon Titan</strong> for text generation and embeddings</li>
-        </ul>
+        <h2>Where Amazon Bedrock came in</h2>
 
-        <p>Unlike training your own model or hosting one on EC2, Bedrock handles scaling, versioning, and availability for you. You pay per token processed, so your costs scale with usage, not with idle GPU hours.</p>
+        <p>As a student balancing coursework, community events and side projects, I wanted to be able to leave the project alone between workshops. Amazon Bedrock gave my Node.js backend a way to send a prompt to a hosted foundation model without keeping a GPU server running. With on-demand inference, each request still costs money, so the length and frequency of those requests matter.</p>
 
-        <h3>Why "Serverless AI" Matters for Student Builders</h3>
+        <p>Here’s the part of the integration I would start with if we were building it together. Before installing an SDK, draw the question card the player will see. What does the app need to put on that screen?</p>
 
-        <p>As a university student juggling coursework, community leadership, and side projects, spinning up a GPU instance, managing model weights, and worrying about uptime was <em>not</em> in my budget or bandwidth.</p>
-
-        <p>Bedrock removed all that friction. I could prototype intelligent features in an afternoon, test them in production without fear of runaway costs, and ship updates by changing a few lines of API code. For student builders and startups in Uganda, or anywhere with limited infrastructure, that serverless model is transformative.</p>
-
-        <figure class="article-illustration">
-            <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-                <rect width="720" height="240" fill="#0f0f0f" rx="10"/>
-                <text x="360" y="26" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">TRADITIONAL MODEL HOSTING vs AWS BEDROCK</text>
-
-                <!-- Traditional Path -->
-                <rect x="40" y="60" width="300" height="150" rx="8" fill="#181818" stroke="#ff6b6b" stroke-width="1.5"/>
-                <text x="190" y="82" text-anchor="middle" fill="#ff6b6b" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="bold">Traditional Model Hosting</text>
-                <text x="190" y="105" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Provision GPU instances (EC2, ECS)</text>
-                <text x="190" y="125" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Download &amp; manage model weights</text>
-                <text x="190" y="145" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Handle scaling, monitoring, uptime</text>
-                <text x="190" y="165" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Pay for idle GPU hours</text>
-                <text x="190" y="185" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="8.5">$$$$ + DevOps overhead</text>
-
-                <!-- Bedrock Path -->
-                <rect x="380" y="60" width="300" height="150" rx="8" fill="#181818" stroke="#22c55e" stroke-width="1.5"/>
-                <text x="530" y="82" text-anchor="middle" fill="#22c55e" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="bold">AWS Bedrock Approach</text>
-                <text x="530" y="105" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Call foundation model API</text>
-                <text x="530" y="125" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• AWS handles infrastructure &amp; scaling</text>
-                <text x="530" y="145" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Pay only per token processed</text>
-                <text x="530" y="165" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• Ship features in minutes, not weeks</text>
-                <text x="530" y="185" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="8.5">$ + Zero DevOps</text>
-            </svg>
-            <figcaption>Bedrock removes the entire infrastructure layer, letting builders focus on prompts and product.</figcaption>
-        </figure>
-
-        <h2>The Problem: Hosts Need Quiz Questions, Fast</h2>
-
-        <p>Let me paint the picture. <strong>Brain Bolt Arena</strong> is a live quiz platform where:</p>
-
-        <ul>
-            <li>A <strong>host</strong> creates a game room and sets up quiz questions</li>
-            <li><strong>Players</strong> join via a unique room code</li>
-            <li>Questions appear on players' screens in real-time</li>
-            <li>The fastest correct answer wins the most points (Kahoot-style)</li>
-            <li>A <strong>leaderboard</strong> updates live after each round</li>
-        </ul>
-
-        <p>The technical stack was solid: a Node.js backend with Socket.IO for real-time communication, a React frontend, and PostgreSQL for persistence. But the user experience hit a wall at <em>question creation</em>.</p>
-
-        <p>Imagine a teacher wanting to run a quick history quiz during class, or a friend hosting a trivia night. Manually typing 15 questions with four options each is tedious. Worse, if the topic is unfamiliar, coming up with <em>good</em> distractors (wrong but plausible answers) is an art form.</p>
-
-        <p>That's where AWS Bedrock came in. The idea was simple: <strong>let AI generate quiz questions on demand</strong>.</p>
-
-        <h2>Building Intuition: How Bedrock Foundation Models Work</h2>
-
-        <p>Before diving into code, let's build intuition for what happens when you call a Bedrock API.</p>
-
-        <h3>1. Foundation Models Are Pre-Trained, Multi-Purpose Neural Networks</h3>
-
-        <p>Unlike a custom model you train from scratch for one specific task, a <strong>foundation model</strong> has already learned language patterns, reasoning structures, and world knowledge from vast datasets. Models like <strong>Claude</strong> or <strong>Amazon Titan</strong> can handle open-ended text generation, summarization, question answering, and more, all from the same base weights.</p>
-
-        <p>When you send a prompt to Bedrock, you're essentially giving the model a starting point and letting it complete the pattern using everything it learned during pre-training.</p>
-
-        <h3>2. Prompts Are Instructions in Natural Language</h3>
-
-        <p>Instead of training a model, you <strong>engineer your prompt</strong>. Want quiz questions about African history? You write:</p>
-
-        <div class="code-block">
-            <div class="code-header"><i class="fas fa-code"></i> Example Prompt</div>
-            <pre>Generate 5 multiple-choice quiz questions about African independence movements.
-Each question should have 4 answer options (A, B, C, D) with one correct answer.
-Format as JSON.</pre>
-        </div>
-
-        <p>The model responds with structured output based on the patterns it has seen before. The quality depends on how clearly you specify format, tone, and constraints. This is <strong>prompt engineering</strong> in action.</p>
-
-        <h3>3. Token-Based Pricing Keeps Costs Predictable</h3>
-
-        <p>Bedrock charges per 1,000 tokens processed (input + output). A "token" is roughly 4 characters of English text, or about ¾ of a word. For Brain Bolt Arena, generating 10 quiz questions with options costs around $0.01–0.05 depending on the model.</p>
-
-        <p>Compare that to spinning up a GPU instance for $1/hour minimum, even if you only generate one question. The serverless model scales <em>down</em> as gracefully as it scales up.</p>
-
-        <div class="intuition-grid">
-            <div class="intuition-card">
-                <div class="ic-kicker">No Infrastructure</div>
-                <h4>Fully Managed Service</h4>
-                <p>AWS handles model hosting, versioning, and scaling. You focus entirely on crafting prompts and handling responses. No Docker containers, no GPU drivers, no cluster management.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Multi-Model Access</div>
-                <h4>One API, Many Models</h4>
-                <p>Switch between Claude, Titan, Llama, or Stability AI models by changing a single model ID in your request. Test different models for quality and cost without rewriting infrastructure.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Pay Per Use</div>
-                <h4>Token-Based Billing</h4>
-                <p>Pay only for the tokens you process. If your app has 10 users generating questions, your bill reflects that. If it scales to 10,000 users, Bedrock scales automatically and you still only pay for actual usage.</p>
-            </div>
-        </div>
-
-        <h2>Implementation: AI-Powered Quiz Generation in Brain Bolt Arena</h2>
-
-        <p>Here's how I integrated AWS Bedrock into Brain Bolt Arena to let hosts generate quiz questions instantly.</p>
-
-        <h3>Step 1: Setting Up AWS Bedrock Access</h3>
-
-        <p>First, I enabled Bedrock in the AWS Console and requested access to the <strong>Anthropic Claude</strong> foundation model (Claude excels at structured reasoning and following format instructions, perfect for quiz generation).</p>
-
-        <p>Then I configured AWS credentials in my Node.js backend and installed the AWS SDK:</p>
-
-        <div class="code-block">
-            <div class="code-header"><i class="fab fa-node-js"></i> Installing AWS SDK v3</div>
-            <pre>npm install @aws-sdk/client-bedrock-runtime</pre>
-        </div>
-
-        <h3>Step 2: Crafting the Perfect Prompt</h3>
-
-        <p>The quality of AI-generated questions depends entirely on prompt engineering. After several iterations, I landed on this structure:</p>
-
-        <div class="code-block">
-            <div class="code-header"><i class="fas fa-file-code"></i> Quiz Generation Prompt Template</div>
-            <pre>You are an expert quiz creator. Generate ${count} multiple-choice quiz questions 
+        <div class="code-block"><pre>You are an expert quiz creator. Generate ${count} multiple-choice quiz questions 
 about "${topic}". 
 
 Requirements:
@@ -287,231 +165,60 @@ Return ONLY valid JSON in this format:
     "correct": "A",
     "explanation": "Brief explanation why this is correct"
   }
-]</pre>
-        </div>
+]</pre></div>
 
-        <p>Notice the specificity: I tell the model the exact JSON structure, the number of options, and the difficulty. This reduces hallucination and ensures consistent output.</p>
+        <p>That last field, <code>explanation</code>, is the one I’d pay closest attention to as a teacher. If the model picks A but its explanation makes a convincing case for B, I’ve found a question to fix before thirty-two students have to argue about it.</p>
 
-        <h3>Step 3: Calling Bedrock from the Backend</h3>
+        <h2>Following a question from the server to the screen</h2>
 
-        <p>Here's the core implementation in my Node.js API:</p>
+        <p>My backend used the AWS SDK for JavaScript. For a new project, install the runtime client on the server and give the server’s AWS role permission to invoke the model you choose.</p>
 
-        <div class="code-block">
-            <div class="code-header"><i class="fab fa-js"></i> Bedrock API Call (Node.js)</div>
-            <pre>import { BedrockRuntimeClient, InvokeModelCommand } from '@aws-sdk/client-bedrock-runtime';
+        <div class="code-block"><pre>npm install @aws-sdk/client-bedrock-runtime</pre></div>
 
-const client = new BedrockRuntimeClient({ region: 'us-east-1' });
+        <p>Here’s a compact version of the request using Bedrock’s Converse API. It takes the completed prompt above and a model ID available in your region that supports Converse. The response contains text, so we still have to turn it into question objects.</p>
 
-async function generateQuizQuestions(topic, count, difficulty) {
-  const prompt = `You are an expert quiz creator. Generate ${count} questions about "${topic}"...`;
-  
-  const payload = {
-    anthropic_version: "bedrock-2023-05-31",
-    max_tokens: 2048,
-    messages: [{ role: "user", content: prompt }]
-  };
+        <div class="code-block"><div class="code-header">Node.js · Generate a draft</div>
+<pre>import { BedrockRuntimeClient, ConverseCommand }
+  from "@aws-sdk/client-bedrock-runtime"
 
-  const command = new InvokeModelCommand({
-    modelId: "anthropic.claude-3-sonnet-20240229-v1:0",
-    contentType: "application/json",
-    accept: "application/json",
-    body: JSON.stringify(payload)
-  });
+const client = new BedrockRuntimeClient({})
 
-  const response = await client.send(command);
-  const rawResponse = JSON.parse(new TextDecoder().decode(response.body));
-  const questions = JSON.parse(rawResponse.content[0].text);
-  
-  return questions;
-}</pre>
-        </div>
+async function draftQuiz(prompt, modelId, count) {
+  const result = await client.send(new ConverseCommand({
+    modelId,
+    messages: [{ role: "user", content: [{ text: prompt }] }]
+  }))
+  const text = result.output.message.content
+    .map(block =&gt; block.text ?? "").join("")
+  const draft = JSON.parse(text)
+  if (!Array.isArray(draft) || draft.length !== count)
+    throw new Error("Unexpected question count")
 
-        <p>Breaking this down:</p>
-        <ul>
-            <li><strong>modelId</strong> specifies which foundation model to use (Claude 3 Sonnet in this case)</li>
-            <li><strong>messages</strong> contains our prompt in a conversational format</li>
-            <li><strong>max_tokens</strong> caps the response length to control costs</li>
-            <li>The response body contains the generated JSON, which I parse and return</li>
-        </ul>
-
-        <h3>Step 4: Frontend Integration</h3>
-
-        <p>On the Brain Bolt Arena host dashboard, I added a simple "Generate Questions" button:</p>
-
-        <div class="code-block">
-            <div class="code-header"><i class="fab fa-react"></i> React Component (Simplified)</div>
-            <pre>const [loading, setLoading] = useState(false);
-
-const handleGenerateQuestions = async () => {
-  setLoading(true);
-  try {
-    const response = await fetch('/api/generate-quiz', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        topic: quizTopic,
-        count: 10,
-        difficulty: 'medium'
-      })
-    });
-    const questions = await response.json();
-    setQuizQuestions(questions);
-  } catch (error) {
-    console.error('Generation failed:', error);
-  } finally {
-    setLoading(false);
+  for (const item of draft) {
+    if (!Array.isArray(item?.options) ||
+        item.options.length !== 4 ||
+        !["A", "B", "C", "D"].includes(item.correct))
+      throw new Error("Check the answer choices")
   }
-};</pre>
-        </div>
+  return draft
+}</pre></div>
 
-        <p>Now hosts can type a topic like "World History" or "JavaScript Programming," click one button, and watch as 10 fully-formed quiz questions populate their game in under 5 seconds.</p>
+        <p>Even a perfectly formatted response can contain an impossible quiz. Try changing the correct answer to E while keeping four options. The JSON parser will happily accept it. That’s why I’d check the answer letter, question count and distinct choices before showing a preview, then let the host review the actual claims.</p>
 
-        <h2>Real-World Impact: What Changed for Brain Bolt Arena Users</h2>
-
-        <p>The results were immediate and measurable:</p>
-
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">Before Bedrock Integration</div>
-                    <h4>Manual Question Creation</h4>
-                    <p>Hosts spent 15–30 minutes crafting quiz questions. Many abandoned the platform before finishing setup. Dropout rate at question creation: ~40%.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">After Bedrock Integration</div>
-                    <h4>AI-Assisted Generation</h4>
-                    <p>Hosts generate 10 questions in under 10 seconds. They can review, edit, or regenerate. Dropout rate dropped to ~12%. Game creation time reduced by 70%.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-body">
-                    <div class="tl-date">Ongoing Iteration</div>
-                    <h4>Custom Topics &amp; Difficulty</h4>
-                    <p>Added sliders for difficulty (easy, medium, hard) and support for niche topics like "Ugandan Independence History" or "Python Data Structures." Quality improved with refined prompt engineering.</p>
-                </div>
-            </div>
-        </div>
-
-        <h3>Keeping Communities Interactive: Brain Bolt at Tech Events</h3>
-
-        <p>Beyond solving the question creation problem, Brain Bolt Arena has become an essential tool for keeping tech communities engaged, especially at the end of meetups, workshops, and conferences.</p>
-
-        <p>At <strong>MUCOSA Friday Sessions</strong>, <strong>AWS Student Builders Group workshops</strong>, <strong>DeepMinds AI meetups</strong>, and <strong>Global AI Mbarara events</strong>, organizers face the same challenge: how do you keep energy high and participants engaged after a long technical session? People are mentally tired, some are packing up, and the room risks losing its spark.</p>
-
-        <p>That's where Brain Bolt Arena steps in. Here's how it works in practice:</p>
-
-        <ul>
-            <li><strong>Quick setup after sessions:</strong> While attendees are wrapping up, the host opens Brain Bolt Arena, generates 8-10 questions about the session topic using Bedrock ("Generate quiz questions about AWS Lambda functions"), and shares the room code on the projector</li>
-            <li><strong>Instant engagement:</strong> Participants pull out their phones, join via the room code, and compete in real-time. The energy shifts from post-session fatigue to friendly competition</li>
-            <li><strong>Reinforces learning:</strong> Questions can review key concepts from the talk or workshop, turning passive listening into active recall</li>
-            <li><strong>Builds community bonds:</strong> The live leaderboard creates banter, laughter, and memorable moments. People who barely spoke during the session suddenly connect over winning (or hilariously losing)</li>
-            <li><strong>Low friction, high impact:</strong> The entire game takes 5-10 minutes but leaves participants buzzing as they leave the venue</li>
-        </ul>
-
-        <p>Community organizers have told me that Brain Bolt Arena transformed their closing segments from "awkward silence as people leave" to "everyone stays an extra 10 minutes to see who wins." Some events now advertise Brain Bolt trivia as part of the program.</p>
-
-        <div class="highlight-box">
-            <h4><i class="fas fa-users" style="color:var(--accent);margin-right:6px;"></i> Real Example: AWS Student Builders Workshop</h4>
-            <p>After a hands-on AWS Lambda workshop at MUST, I generated 10 questions about Lambda triggers, IAM roles, and cold starts using Bedrock in under 20 seconds. 32 students joined the game on their phones. The top 3 finishers got AWS stickers, and the entire room stayed engaged until the final leaderboard reveal. What would have been a tired "thanks for coming" became the most memorable part of the event.</p>
-        </div>
-
-        <p>This use case of closing out tech events with instant, AI-generated trivia wasn't something I planned when building Brain Bolt Arena. But AWS Bedrock made it effortless to support, and it became one of the platform's most beloved features among community organizers.</p>
-
-        <div class="highlight-box">
-            <h4><i class="fas fa-lightbulb" style="color:var(--accent);margin-right:6px;"></i> Key Lesson: Focus on User Pain, Not Hype</h4>
-            <p>AWS Bedrock did not make Brain Bolt Arena "an AI platform." It solved two specific, annoying problems: question creation friction and keeping communities interactive. The best AI features feel invisible. They remove obstacles rather than demanding attention.</p>
-        </div>
-
-        <h2>Why AWS Bedrock Matters for Builders in Uganda (and Beyond)</h2>
-
-        <p>As an AWS Student Builders Group Lead at Mbarara University, I've seen firsthand how serverless tools like Bedrock democratize access to cutting-edge AI:</p>
-
-        <ul>
-            <li><strong>No upfront GPU costs:</strong> Students can prototype intelligent apps on the AWS Free Tier or pay-as-you-go without expensive hardware</li>
-            <li><strong>Fast iteration:</strong> Change a prompt, redeploy, and test. No model retraining or infrastructure changes</li>
-            <li><strong>Global reach:</strong> A builder in Mbarara can access the same foundation models as a startup in Silicon Valley</li>
-            <li><strong>Low barrier to entry:</strong> If you can write a REST API, you can integrate AI into your product</li>
-        </ul>
-
-        <p>For African tech ecosystems with limited cloud infrastructure and GPU access, Bedrock-style serverless AI is not just convenient. It is <strong>essential</strong> for staying competitive.</p>
-
-        <figure class="article-illustration">
-            <svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg">
-                <rect width="720" height="180" fill="#0f0f0f" rx="10"/>
-                <text x="360" y="26" text-anchor="middle" fill="#ffd700" font-family="IBM Plex Mono,monospace" font-size="11">THE BEDROCK ADVANTAGE FOR STUDENT BUILDERS</text>
-
-                <g transform="translate(60, 60)">
-                    <circle cx="20" cy="20" r="18" fill="#181818" stroke="#22c55e" stroke-width="2"/>
-                    <text x="20" y="26" text-anchor="middle" fill="#22c55e" font-size="18" font-weight="bold">$</text>
-                    <text x="140" y="17" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="11">Pay per token, not per hour</text>
-                    <text x="140" y="32" fill="#888" font-family="Inter,sans-serif" font-size="9">$0.01 to generate 10 quiz questions</text>
-                </g>
-
-                <g transform="translate(380, 60)">
-                    <circle cx="20" cy="20" r="18" fill="#181818" stroke="#22c55e" stroke-width="2"/>
-                    <text x="20" y="27" text-anchor="middle" fill="#22c55e" font-size="20" font-weight="bold">⚡</text>
-                    <text x="140" y="17" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="11">Ship features in minutes</text>
-                    <text x="140" y="32" fill="#888" font-family="Inter,sans-serif" font-size="9">From idea to production in one afternoon</text>
-                </g>
-
-                <g transform="translate(60, 125)">
-                    <circle cx="20" cy="20" r="18" fill="#181818" stroke="#22c55e" stroke-width="2"/>
-                    <text x="20" y="27" text-anchor="middle" fill="#22c55e" font-size="18" font-weight="bold">🌍</text>
-                    <text x="140" y="17" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="11">Global API access</text>
-                    <text x="140" y="32" fill="#888" font-family="Inter,sans-serif" font-size="9">Same models, Mbarara or San Francisco</text>
-                </g>
-
-                <g transform="translate(380, 125)">
-                    <circle cx="20" cy="20" r="18" fill="#181818" stroke="#22c55e" stroke-width="2"/>
-                    <text x="20" y="27" text-anchor="middle" fill="#22c55e" font-size="20" font-weight="bold">🛠️</text>
-                    <text x="140" y="17" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="11">Zero infrastructure management</text>
-                    <text x="140" y="32" fill="#888" font-family="Inter,sans-serif" font-size="9">No Docker, Kubernetes, or GPU setup</text>
-                </g>
-            </svg>
-            <figcaption>Bedrock removes cost, complexity, and infrastructure barriers for student builders globally.</figcaption>
-        </figure>
-
-        <h2>Lessons Learned &amp; Next Steps</h2>
-
-        <h3>What Worked Well</h3>
-        <ul>
-            <li><strong>Prompt engineering is 80% of the work:</strong> A well-structured prompt with clear formatting instructions beats fancy model selection every time</li>
-            <li><strong>Start simple, iterate fast:</strong> My first version generated plain questions. I added difficulty levels, explanations, and custom topics only after validating the core feature</li>
-            <li><strong>Token limits control costs:</strong> Capping <code>max_tokens</code> prevents runaway bills and forces the model to stay concise</li>
-        </ul>
-
-        <h3>Challenges &amp; How I Solved Them</h3>
-        <ul>
-            <li><strong>Inconsistent JSON formatting:</strong> Early responses sometimes broke JSON structure. Solution: explicitly show the model an example JSON structure in the prompt</li>
-            <li><strong>Latency on slow connections:</strong> Bedrock API calls take 2–5 seconds. Solution: show a loading spinner and let users continue editing while generation happens in the background</li>
-            <li><strong>Occasional nonsense questions:</strong> Some AI-generated questions were too vague. Solution: added a "regenerate" button and let hosts edit before publishing</li>
-        </ul>
-
-        <h3>Future Enhancements</h3>
-        <p>I'm exploring:</p>
-        <ul>
-            <li><strong>Multimodal quiz questions:</strong> Using Stability AI through Bedrock to generate image-based questions</li>
-            <li><strong>Fine-tuned prompts per subject:</strong> Different templates for history, science, pop culture, etc.</li>
-            <li><strong>Player feedback loop:</strong> Let players rate question quality, then use that data to improve prompts over time</li>
-        </ul>
-
-        <h2>Closing Thought</h2>
-
-        <p>AWS Bedrock did not just add a feature to Brain Bolt Arena. It changed the entire product philosophy. Instead of forcing hosts to do tedious manual work, the platform now <strong>assists</strong> them. AI became a tool for removing friction, not a gimmick to chase headlines.</p>
-
-        <p>More importantly, it transformed Brain Bolt Arena from a quiz platform into a community-building tool. Whether it's wrapping up a Friday tech session at MUCOSA, closing out a DeepMinds AI workshop, or keeping AWS Student Builders engaged after a hands-on lab, Brain Bolt Arena now helps organizers end events on a high note with laughter, competition, and genuine connection.</p>
-
-        <p>That is the real power of serverless foundation models: they let student builders and small teams compete with massive platforms by making intelligence <em>accessible</em>. You do not need a machine learning degree or a million-dollar GPU budget. You need a clear problem, a thoughtful prompt, an API key, and the willingness to build tools that bring people together.</p>
+        <p>On the front end, the host needs to know when generation is in progress. I’d disable the generate button while waiting, keep the previous draft if the request fails and let the host edit individual questions before starting the game. A workshop shouldn’t grind to a halt because one request timed out.</p>
 
         <figure class="article-illustration">
             <img src="../bedrock-image/images.png" alt="Brain Bolt Arena - AI-powered quiz generation with AWS Bedrock" loading="lazy" style="max-height:380px;object-fit:cover;">
-            <figcaption>Brain Bolt Arena: where AWS Bedrock turns quiz creation from a 30-minute chore into a 10-second click.</figcaption>
+            <figcaption>Brain Bolt Arena lets a host start from a generated quiz draft.</figcaption>
         </figure>
+
+        <h2>What the stickers taught me</h2>
+
+        <p>After that Lambda workshop, Bedrock generated ten questions on triggers, IAM roles and cold starts in under twenty seconds. That was fast enough to use the quiz in the same session. What surprised me was how naturally a feature I’d built for quiz hosts fit into my work with AWS Student Builders.</p>
+
+        <p>If you’re building your first AI feature, try sitting on the other side of it for a minute. Write one quiz question by hand. Think about the wrong answer you’d be delighted to discuss with a student. Then see if your app helps you create more moments like that.</p>
+
+        <p>The leaderboard told us who got the stickers. For me, the most useful part of a quiz is the pause after an answer appears, when there’s still time to go back to the diagram and explain why.</p>
 
         <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:10px;">
             <a href="https://brainboltarena.online" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> Try Brain Bolt Arena</a>
