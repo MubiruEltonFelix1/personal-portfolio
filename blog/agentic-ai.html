@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/images/logo.png">
     <title>Agentic AI Explained: When AI Starts Doing Instead of Just Answering | Elton Blog</title>
-    <meta name="description" content="A plain-English guide to agentic AI: what it is, how it differs from regular chatbots, real examples, and why it matters for builders in Uganda and beyond.">
+    <meta name="description" content="A weekend trip to Mbarara shows how AI agents use tools, handle a dropped connection and check a booking before claiming success.">
     <meta property="og:title" content="Agentic AI Explained: When AI Starts Doing Instead of Just Answering">
-    <meta property="og:description" content="A plain-English guide to agentic AI.">
+    <meta property="og:description" content="A weekend trip to Mbarara shows how AI agents use tools, handle a dropped connection and check a booking before claiming success.">
     <meta property="og:image" content="../assets/images/logo.png">
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
@@ -112,39 +112,23 @@
         <span class="post-category">// AI &amp; Intelligent Agents</span>
         <h1>Agentic AI Explained: When AI Starts <span class="accent">Doing</span> Instead of Just Answering</h1>
         <div class="article-meta">
-            <span><i class="fas fa-clock"></i> 10 min read</span>
+            <span><i class="fas fa-clock"></i> 4 min read</span>
             <span><i class="fas fa-tag"></i> Agentic AI, AI Agents, LLMs, Automation, AI in Uganda</span>
         </div>
     </header>
 
     <div class="article-content reveal delay-1">
+        <p>The first time I asked a chatbot to plan a weekend in Mbarara, it suggested a rolex, a visit to Igongo Cultural Centre and a trip to Lake Bunyonyi. I could picture the weekend. Then I opened another tab.</p>
 
-        <p>The first time I used an AI chatbot, I asked it to plan a weekend trip to Mbarara. It gave me a beautiful list: visit Lake Bunyonyi, try the local Rolex, stop at the Igongo Cultural Centre. It was well written, helpful, and completely useless on its own. I still had to open Google, compare bus prices, find a guesthouse, check room availability, and book everything myself.</p>
+        <p>I still had to compare bus fares, check how far apart those places were and find a guesthouse with a room available. Somewhere between the itinerary and that second tab is where I’d like to begin explaining agentic AI.</p>
 
-        <p>The AI could <em>talk</em> about the trip. It could not <em>take</em> the trip.</p>
+        <h2>What would it take to close that tab?</h2>
 
-        <p>That gap between an AI that answers questions and an AI that gets things done is exactly what <strong>agentic AI</strong> is trying to close.</p>
+        <p>Imagine I give an assistant a smaller job. Find me a room in Mbarara for Friday and Saturday night, somewhere near the bus park, for at most UGX 160,000 in total. Show me the options before spending anything.</p>
 
-        <div class="pull-quote">"Regular AI is like a librarian who tells you where the books are. Agentic AI is like an assistant who goes to the shelf, pulls the right books, reads them, and writes the summary for you."</div>
+        <p>It’s tempting to start by asking which language model to use. I’d start with the guesthouse. How will the assistant know whether a particular room is free this Friday? Even a model that knows the place by name needs a way to ask for current availability.</p>
 
-        <h2>What Is Agentic AI?</h2>
-
-        <p>Most AI tools people use today are <strong>reactive</strong>. You send a prompt, the model replies, and the conversation ends. It is a single turn: question in, answer out. That is useful, but it stops at talking.</p>
-
-        <p><strong>Agentic AI</strong> is different. It is AI that can plan steps, use tools, check its own work, and keep going until a task is complete, not just until a sentence is finished. Think of it as giving the AI not only a voice but also hands.</p>
-
-        <h3>The Core Loop: Plan, Act, Observe, Repeat</h3>
-
-        <p>An AI agent works in a simple cycle:</p>
-
-        <ol>
-            <li><strong>Plan:</strong> It breaks a goal into smaller steps. "Plan a trip" becomes "check dates, find transport, book accommodation, confirm itinerary."</li>
-            <li><strong>Act:</strong> It takes an action. It might search a website, call an API, or send an email.</li>
-            <li><strong>Observe:</strong> It looks at the result. Did the bus have seats? Was the guesthouse available?</li>
-            <li><strong>Repeat:</strong> If something failed, it adjusts and tries again. If it succeeded, it moves to the next step.</li>
-        </ol>
-
-        <p>This loop continues until the goal is met or the agent runs out of options. That is what makes it agentic: it acts with purpose instead of just responding.</p>
+        <p>A developer can give it a tool, perhaps a function that takes a location and dates and returns available rooms. The model proposes a call. The application checks the arguments, runs it and returns the result. Now the assistant has something new to think about.</p>
 
         <figure class="article-illustration">
             <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
@@ -169,90 +153,57 @@
                 <text x="530" y="174" text-anchor="middle" fill="#c9c9c9" font-family="Inter,sans-serif" font-size="9.5">• It checks results and retries</text>
                 <text x="530" y="224" text-anchor="middle" fill="#888" font-family="IBM Plex Mono,monospace" font-size="8.5">The task gets finished.</text>
             </svg>
-            <figcaption>Regular AI answers. Agentic AI acts.</figcaption>
+            <figcaption>The booking assistant can check availability through a tool.</figcaption>
         </figure>
 
-        <h2>What It Looks Like in Real Life</h2>
+        <h2>The room that looked affordable</h2>
 
-        <p>Here are three examples that show the difference clearly.</p>
+        <p>Suppose the first result is UGX 75,000 per night. Two nights cost UGX 150,000. So far, so good. Then the booking service returns a mandatory UGX 15,000 fee. Would you keep that room on my shortlist?</p>
 
-        <div class="intuition-grid">
-            <div class="intuition-card">
-                <div class="ic-kicker">Travel Planning</div>
-                <h4>Regular AI</h4>
-                <p>Suggests destinations, writes an itinerary, and tells you what to pack.</p>
-                <h4>Agentic AI</h4>
-                <p>Checks flight prices, books the hotel, reserves a restaurant, and emails you the confirmation.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Customer Support</div>
-                <h4>Regular AI</h4>
-                <p>Answers FAQ questions about refunds and shipping.</p>
-                <h4>Agentic AI</h4>
-                <p>Looks up your order, processes the refund, updates the shipping address, and closes the ticket.</p>
-            </div>
-            <div class="intuition-card">
-                <div class="ic-kicker">Coding Assistant</div>
-                <h4>Regular AI</h4>
-                <p>Writes a function and explains how it works.</p>
-                <h4>Agentic AI</h4>
-                <p>Reads the codebase, writes the code, runs the tests, fixes errors, and opens a pull request.</p>
-            </div>
-        </div>
+        <p>You probably discarded it as soon as you did the addition. Think about what you just did. You held on to my original budget, took in a new fact and changed your next move. That little loop of choosing an action, observing the result and deciding again is the part I find interesting.</p>
 
-        <h2>Why This Matters for Builders</h2>
+        <p>A simple price filter could do the arithmetic perfectly. I’d put that calculation in code. The model has a more useful job when my instructions are vague. If all the affordable rooms are a long walk from the bus park, it can ask how far I’m willing to walk. I get to decide which preference bends.</p>
 
-        <p>If you are building software, agentic AI changes what you can ship. A regular chatbot can help users find information. An agent can complete workflows on their behalf. That moves AI from a <em>feature</em> to a <em>product</em>.</p>
+        <h2>A timeout makes things interesting</h2>
 
-        <p>For student builders and small teams in places like Uganda, this is especially powerful. You do not need a large operations team to handle repetitive tasks. An agent can monitor inboxes, schedule appointments, reconcile data, or follow up on leads while you focus on building.</p>
+        <p>Let’s say I approve a room. The booking request goes out and the connection drops. Did the guesthouse receive it?</p>
 
-        <div class="highlight-box">
-            <h4><i class="fas fa-bulb" style="color:var(--accent);margin-right:6px;"></i> A Simple Agent in Pseudocode</h4>
-            <p>This is the mental model, not production code:</p>
-        </div>
+        <p>That question gives me more respect for the ordinary spinning circle on a booking page. A second request might reserve a second room. A cheerful “Booking confirmed” could leave me standing at reception with nowhere to sleep.</p>
 
-        <div class="code-block">
-            <div class="code-header"><i class="fas fa-robot"></i> Agent Loop (Pseudocode)</div>
-            <pre>goal = "Book a guesthouse in Mbarara for two nights"
-steps = plan(goal)           // ["search dates", "compare prices", "book room"]
+        <p>Here’s how I’d sketch that part of the agent in pseudocode. The booking service in this example supports a unique request ID that we can use to look up the outcome.</p>
 
-for each step in steps:
-    result = act(step)       // call a website or API
-    if not success(result):
-        adjust(plan)         // try a different date or option
-        continue
-    observe(result)          // record what happened
+        <div class="code-block"><div class="code-header">Booking pseudocode</div>
+<pre>if not approved_by_user(quote) or quote.total &gt; budget:
+    return "Waiting for approval of an affordable quote"
 
-notify_user("Booking confirmed")</pre>
-        </div>
+request_id = save_new_request(quote)
+try:
+    result = reserve(quote, request_id)
+except Timeout:
+    result = lookup_or_unknown(request_id)
 
-        <p>Notice that the agent does not stop after one answer. It keeps acting, observing, and adjusting until the goal is reached.</p>
+if result.confirmed and result.reference:
+    return "Confirmed", result.reference
+if result.declined:
+    return "Declined", request_id
+return "Unconfirmed. Check before retrying", request_id</pre></div>
 
-        <h2>The Honest Limitations</h2>
+        <p>The most useful line here may be the last one. It gives the assistant permission to admit uncertainty and hands me the reference I need to follow up. I’d also keep the spending limit and approval check in application code, outside the model’s control.</p>
 
-        <p>Agentic AI is not magic, and it is not ready to run unsupervised on everything. Here are the real constraints:</p>
+        <h2>Start with a task you already understand</h2>
 
-        <ul>
-            <li><strong>It can go off track.</strong> An agent might follow the wrong path and keep repeating the same mistake.</li>
-            <li><strong>It costs more.</strong> Each step calls a model or an API, so a multi-step task costs more than a single chat response.</li>
-            <li><strong>It needs guardrails.</strong> You do not want an agent with access to your bank account or email making decisions without review.</li>
-            <li><strong>It is slower.</strong> Planning, acting, and observing take time. It is not instant like a chat reply.</li>
-        </ul>
+        <p>If you’re curious about building an agent, try the room search with three fictional guesthouses in a small file. Give one a hidden fee and another a vacancy for Friday only. Before you run anything, write down the room you expect it to choose. Then make that room unavailable too.</p>
 
-        <p>The best agents today still involve a human in the loop for important decisions. The AI proposes; the person approves.</p>
+        <p>Watch what happens next. Does it quietly change your dates? Does it invent a fourth guesthouse? Can it explain why none of the three worked? You’ve just designed a more revealing test than asking the assistant to describe its own abilities.</p>
 
-        <h2>What Comes Next</h2>
-
-        <p>Agentic AI is still early. We are moving from chatbots that talk to assistants that act, and from there to agents that coordinate with other agents. The technology will get more reliable, cheaper, and easier to build with.</p>
-
-        <p>But the core idea is already clear: the most useful AI is not the one that sounds the smartest. It is the one that gets things done.</p>
+        <p>I still like the idea of that weekend in Mbarara. What I’d love to see when I open the second tab is a reservation I can verify, for the dates I chose, at the price I agreed to.</p>
 
         <section class="pd-cta-final" style="border-top:none;padding-top:0;">
             <div class="container">
                 <h2 class="reveal">From Chatting to <span style="color:var(--accent);">Doing</span></h2>
-                <p class="reveal delay-1">Agentic AI turns conversation into action. Whether you are building a travel planner, a support bot, or a coding assistant, the shift from "answering" to "acting" is where the real value lives.</p>
+                
                 <div class="pd-ctas reveal delay-2" style="justify-content:center;margin-bottom:0;">
-                    <a class="btn btn-primary" href="../index.html"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                    <a class="btn btn-primary" href="index.html"><i class="fas fa-arrow-left"></i> Back to Blog</a>
                     <a class="btn btn-ghost" href="../projects/index.html"><i class="fas fa-folder-open"></i> View Projects</a>
                 </div>
             </div>
